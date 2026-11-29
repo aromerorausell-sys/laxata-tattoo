@@ -1,3 +1,939 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La Xata Tattoo Studio · València</title>
-<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0c0b0a;color:#efe6d2;font-family:system-ui;text-align:center}img{width:min(560px,90vw);mix-blend-mode:screen}p{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:#c9a24a}</style></head>
-<body><main><img src="img/logo-ancho.jpg" alt="La Xata Tattoo Studio"><p>Nueva web en camino · València</p></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Xata Tattoo Studio · Tatuajes en València</title>
+<meta name="description" content="La Xata Tattoo Studio: estudio de tatuajes en València (Quatre Carreres, junto a Russafa). Realismo, color, fine line y anime. Solo con cita previa, todos los días de 16:00 a 22:00.">
+<meta name="theme-color" content="#0c0b0a">
+<meta property="og:title" content="La Xata Tattoo Studio · València">
+<meta property="og:description" content="Realismo, color, fine line y anime. Solo con cita previa.">
+<meta property="og:image" content="img/logo-ancho.jpg">
+<link rel="icon" href="img/logo-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --ink:#0c0b0a; --ink-2:#15130f; --paper:#efe6d2; --paper-2:#e4d7bb;
+  --gold:#c9a24a; --gold-2:#e6c97f; --blood:#a8302b; --muted:#a69c88;
+  --line:rgba(201,162,74,.28);
+  --f-title:"Pirata One",serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+img{max-width:100%;display:block}
+a{color:inherit}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--f-title);font-weight:400;line-height:.98;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,6.2vw,5rem)}
+h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--gold);transition:background .25s,color .25s,transform .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.solid{background:var(--gold);color:var(--ink)}
+.btn.solid:hover{background:var(--gold-2)}
+.btn.ghost{color:var(--paper)}
+.btn.ghost:hover{background:rgba(201,162,74,.14)}
+.btn:active{transform:scale(.97)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px clamp(16px,4vw,48px);
+  background:linear-gradient(to bottom,rgba(12,11,10,.92),rgba(12,11,10,.55) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;margin-right:auto}
+.brand img{height:50px;width:auto;mix-blend-mode:screen}
+nav.main{display:flex;gap:26px;font-size:14px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--paper);opacity:.8}
+nav.main a:hover{opacity:1;color:var(--gold-2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 11px var(--f-mono);letter-spacing:.1em;padding:7px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+header .btn{padding:9px 16px;font-size:14px}
+@media (max-width:960px){nav.main{display:none}}
+@media (max-width:560px){header .btn{display:none}.brand img{height:42px}}
+
+/* ---------- intro 3D ---------- */
+#intro{position:relative;height:520vh}
+.reduced #intro{height:380vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 45%,#221d15 0%,var(--ink) 70%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fallback{display:none;position:absolute;inset:0;place-items:center}
+.fallback img{width:min(720px,90vw);mix-blend-mode:screen}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leaders line{stroke:var(--gold);stroke-width:1}
+#leaders circle{fill:var(--gold)}
+.tag{position:absolute;left:0;top:0;opacity:0;font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 9px;border:1px solid var(--gold);background:rgba(12,11,10,.82);color:var(--paper);white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.tag b{color:var(--gold);margin-right:6px;font-weight:600}
+.chap{position:absolute;top:50%;width:min(460px,38vw);opacity:0;transform:translateY(-50%);pointer-events:none;will-change:opacity}
+.chap.left{left:clamp(24px,6vw,96px)} .chap.right{right:clamp(24px,6vw,96px)}
+.chap.on{pointer-events:auto}
+.chap h1,.chap h2{font-size:clamp(2.8rem,5.6vw,5.4rem);margin:14px 0 18px;text-wrap:balance}
+.chap p{color:#d9cfba;margin:0 0 20px;max-width:40ch}
+.chap .row{display:flex;flex-wrap:wrap;gap:10px}
+.rating{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-mono);color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.rating .stars{color:var(--gold);letter-spacing:2px}
+.rail{position:absolute;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;align-items:center}
+.rail span{font:600 10px var(--f-mono);color:var(--muted);transition:color .3s}
+.rail span.on{color:var(--gold)}
+.rail i{display:block;width:1px;height:46px;background:var(--line);position:relative;overflow:hidden}
+.rail i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(var(--f,0));transform-origin:top}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.hint::after{animation:none}}
+.no-webgl #intro{height:auto}
+.no-webgl .stage{position:relative;height:auto;min-height:100svh;padding:110px 6vw 60px;display:flex;flex-direction:column;gap:40px}
+.no-webgl #scene,.no-webgl #leaders,.no-webgl .tag,.no-webgl .rail,.no-webgl .hint{display:none}
+.no-webgl .fallback{display:grid;position:relative}
+.no-webgl .chap{position:relative;opacity:1;transform:none;width:auto;left:auto;right:auto;top:auto;pointer-events:auto}
+
+@media (max-width:760px){
+  .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:56%;background:linear-gradient(to top,var(--ink) 30%,rgba(12,11,10,.85) 60%,transparent);pointer-events:none}
+  .chap{z-index:2;left:20px!important;right:20px!important;width:auto;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));transform:none}
+  .chap h1,.chap h2{font-size:clamp(2.1rem,10vw,2.9rem);margin:8px 0 10px}
+  .chap p{font-size:15px;margin-bottom:14px}
+  .chap .btn{padding:11px 16px;font-size:14px}
+  .rail{display:none}
+  .hint{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .tag{font-size:10px;padding:5px 7px}
+  .tag.opt{display:none}
+  .no-webgl .stage::after{display:none}
+}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(90px,12vw,170px) clamp(20px,6vw,96px);max-width:1320px;margin:0 auto;position:relative}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,64px);max-width:760px}
+.sec-head p{color:#cfc5b0;margin:0;max-width:56ch}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);max-width:1320px;margin:0 auto}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px)}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#111;cursor:zoom-in;aspect-ratio:4/5}
+.gallery figure:nth-child(1),.gallery figure:nth-child(5){grid-row:span 2;aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
+.gallery figure:hover img{transform:scale(1.05);filter:saturate(1.05)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(12,11,10,.78);border:1px solid var(--line);padding:6px 10px}
+.gal-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:nth-child(1),.gallery figure:nth-child(5){grid-row:auto;aspect-ratio:4/5}}
+dialog.lb{padding:0;border:0;background:transparent;max-width:min(92vw,720px)}
+dialog.lb::backdrop{background:rgba(5,5,4,.9)}
+dialog.lb img{max-height:86vh;width:auto;margin:auto}
+dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color:var(--ink);border:0;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+
+/* styles cards: flash sheet */
+.flash{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;padding:28px 24px 26px;border:1px dashed rgba(201,162,74,.55);border-radius:6px;background:linear-gradient(160deg,rgba(201,162,74,.06),transparent 60%);transition:border-color .3s,transform .3s}
+.card:hover{border-style:solid;border-color:var(--gold);transform:translateY(-4px)}
+.card .num{font-family:var(--f-title);font-size:3.2rem;line-height:1;color:var(--gold);opacity:.9}
+.card h3{margin:14px 0 10px}
+.card p{margin:0;color:#cfc5b0;font-size:15px}
+.card svg{position:absolute;top:24px;right:22px;width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.3;opacity:.8}
+@media (max-width:1000px){.flash{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.flash{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.feat{display:grid;grid-template-columns:42% 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--ink-2)}
+.feat img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.feat div{padding:28px 26px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.feat p{margin:0;color:#cfc5b0;font-size:15px}
+.feat .btn{align-self:flex-start;margin-top:6px}
+@media (max-width:1000px){.feats{grid-template-columns:1fr}}
+@media (max-width:560px){.feat{grid-template-columns:1fr}.feat img{min-height:0;aspect-ratio:4/3}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.paper{position:relative;background:var(--paper);border-radius:4px;padding:clamp(18px,3vw,34px);transform:rotate(-1.2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.paper::before,.paper::after{content:"";position:absolute;width:90px;height:26px;background:rgba(201,162,74,.55);top:-12px}
+.paper::before{left:24px;transform:rotate(-6deg)} .paper::after{right:24px;transform:rotate(5deg)}
+.paper .inv{background:#0c0b0a;border-radius:2px}
+.paper figcaption{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5a4f3c;margin-top:12px;display:flex;justify-content:space-between}
+.studio-txt p{color:#d3c9b4;margin:0 0 16px}
+.studio-txt h2{margin:16px 0 24px}
+.artist{display:flex;align-items:center;gap:14px;margin:26px 0;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:999px;width:fit-content;text-decoration:none}
+.artist img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.artist small{display:block;color:var(--muted);font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.artist strong{font-weight:700}
+.facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:15px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li::before{content:"✦";color:var(--gold);font-size:12px}
+.vlc{margin-top:30px;padding:20px 22px;border-left:2px solid var(--gold);background:rgba(201,162,74,.06);font-size:15px;color:#d3c9b4}
+.vlc b{font-family:var(--f-title);font-weight:400;font-size:1.5rem;color:var(--gold-2);display:block;margin-bottom:4px}
+@media (max-width:900px){.studio{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* reviews */
+.rev-top{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.score{display:flex;align-items:center;gap:18px}
+.score strong{font-family:var(--f-title);font-weight:400;font-size:clamp(4rem,9vw,6.5rem);line-height:.8;color:var(--gold)}
+.score .stars{color:var(--gold);font-size:20px;letter-spacing:3px}
+.score small{display:block;color:var(--muted);font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.quote{margin:0;padding:26px 22px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;gap:18px;background:var(--ink-2)}
+.quote:nth-child(1){grid-column:span 2}
+.quote blockquote{margin:0;font-size:16px;color:#e2d8c3}
+.quote blockquote::before{content:"“";font-family:var(--f-title);color:var(--gold);font-size:3rem;line-height:.4;display:block;margin:12px 0 4px}
+.quote figcaption{margin-top:auto;font:500 12px var(--f-mono);letter-spacing:.08em;color:var(--muted)}
+.quote figcaption b{color:var(--gold);letter-spacing:2px;margin-right:6px}
+@media (max-width:1000px){.quotes{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.quotes{grid-template-columns:1fr}.quote:nth-child(1){grid-column:auto}}
+
+/* aftercare */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.care-col{border:1px solid var(--line);border-radius:6px;padding:28px 26px;background:var(--ink-2)}
+.care-col h3{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.care-col h3 span{font:600 11px var(--f-mono);letter-spacing:.15em;color:var(--ink);background:var(--gold);padding:4px 8px;border-radius:3px}
+.care-col.no h3 span{background:var(--blood);color:var(--paper)}
+.care-col ol{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:12px}
+.care-col li{counter-increment:c;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:15px;color:#d8ceb9}
+.care-col li::before{content:counter(c,decimal-leading-zero);font:600 12px var(--f-mono);color:var(--gold);padding-top:3px}
+.care-col.no li::before{content:"✕";color:#e0645d;font-size:13px}
+.warn{grid-column:1/-1;font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:16px 20px;margin:0}
+@media (max-width:860px){.care{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);opacity:.6}
+.step{position:relative;padding:0 20px 0 0}
+.step .dot{width:55px;height:55px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--f-title);font-size:1.8rem;color:var(--gold);position:relative}
+.step h3{margin:20px 0 8px}
+.step p{margin:0;color:#cfc5b0;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--gold) 0 8px,transparent 8px 14px)}.step{display:grid;grid-template-columns:55px 1fr;column-gap:18px}.step h3{margin:6px 0 6px}.step p{grid-column:2}}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.map{border-radius:6px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:#1a1814}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.85) invert(.92) contrast(.9) sepia(.25)}
+.info{border:1px solid var(--line);border-radius:6px;padding:28px 26px;background:var(--ink-2);display:flex;flex-direction:column;gap:20px}
+.info address{font-style:normal;font-size:18px}
+.info .lbl{font:500 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);width:fit-content}
+.status i{width:9px;height:9px;border-radius:50%;background:#7a7468}
+.status.open i{background:#5fd07a;box-shadow:0 0 0 4px rgba(95,208,122,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:6px 0;border-bottom:1px dashed rgba(201,162,74,.18)}
+.hours td:last-child{text-align:right;font-family:var(--f-mono);font-size:14px}
+.hours tr.today td{color:var(--gold-2);font-weight:700}
+.info .row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.loc{grid-template-columns:1fr}.map,.map iframe{min-height:340px}}
+
+footer{border-top:1px solid var(--line);padding:50px clamp(20px,6vw,96px) calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+footer img{height:72px;mix-blend-mode:screen}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
+@media (min-width:761px){footer{padding-bottom:50px}}
+
+/* mobile bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:10px;transition:transform .35s,opacity .35s}
+.mbar a{flex:1;justify-content:center}
+.mbar.hide{transform:translateY(140%);opacity:0;pointer-events:none}
+@media (max-width:760px){.mbar{display:flex}}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top" aria-label="La Xata Tattoo Studio"><img src="img/logo-marca.jpg" alt="La Xata Tattoo Studio" width="57" height="50"></a>
+  <nav class="main">
+    <a href="#trabajos" data-i18n="nav.work">Trabajos</a>
+    <a href="#estilos" data-i18n="nav.styles">Estilos</a>
+    <a href="#estudio" data-i18n="nav.studio">El estudio</a>
+    <a href="#cuidados" data-i18n="nav.care">Cuidados</a>
+    <a href="#ubicacion" data-i18n="nav.where">Dónde estamos</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button data-lang="es" aria-pressed="true">ES</button><button data-lang="va" aria-pressed="false">VA</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn solid" href="#cita" data-i18n="nav.cta">Pide cita</a>
+</header>
+
+<main id="top">
+<!-- ================= INTRO 3D ================= -->
+<section id="intro" aria-label="Presentación">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="fallback"><img src="img/logo-ancho.jpg" alt="La Xata Tattoo Studio"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+
+    <div class="tag" data-anchor="frame" data-dx="70" data-dy="70"><b>01</b><span data-i18n="tag.frame">Bastidor</span></div>
+    <div class="tag" data-anchor="coilFront" data-dx="-150" data-dy="40"><b>02</b><span data-i18n="tag.coils">Bobinas</span></div>
+    <div class="tag" data-anchor="armature" data-dx="-140" data-dy="-60"><b>03</b><span data-i18n="tag.arm">Armadura</span></div>
+    <div class="tag opt" data-anchor="springs" data-dx="60" data-dy="-70"><b>04</b><span data-i18n="tag.springs">Muelles</span></div>
+    <div class="tag" data-anchor="contact" data-dx="70" data-dy="-40"><b>05</b><span data-i18n="tag.contact">Tornillo de contacto</span></div>
+    <div class="tag" data-anchor="tube" data-dx="-170" data-dy="10"><b>06</b><span data-i18n="tag.tube">Tubo y grip</span></div>
+    <div class="tag" data-anchor="needle" data-dx="-120" data-dy="60"><b>07</b><span data-i18n="tag.needle">Aguja</span></div>
+    <div class="tag opt" data-anchor="cord" data-dx="60" data-dy="40"><b>08</b><span data-i18n="tag.cord">Clip cord</span></div>
+
+    <div class="chap left" data-chap="0">
+      <span class="kicker" data-i18n="c0.k">Tattoo Studio · València</span>
+      <h1 data-i18n="c0.t">Todo empieza con una línea.</h1>
+      <p data-i18n="c0.p">Antes de la tinta hay un dibujo. Escuchamos tu idea y la convertimos en una pieza que solo llevarás tú.</p>
+      <a class="rating" href="#opiniones"><span class="stars">★★★★★</span><span data-i18n="c0.rating">4,8 en Google · 37 reseñas</span></a>
+    </div>
+    <div class="chap right" data-chap="1">
+      <span class="kicker" data-i18n="c1.k">02 · La máquina</span>
+      <h2 data-i18n="c1.t">La de toda la vida.</h2>
+      <p data-i18n="c1.p">La misma máquina de bobinas que sostiene nuestra fallera. Técnica clásica, paciencia y obsesión por el detalle en realismo, color y fine line.</p>
+    </div>
+    <div class="chap left" data-chap="2">
+      <span class="kicker" data-i18n="c2.k">03 · Al detalle</span>
+      <h2 data-i18n="c2.t">Cada pieza cuenta.</h2>
+      <p data-i18n="c2.p">Como en la máquina, en tu tatuaje nada sobra: sombras, contraste y líneas pensadas para durar toda la vida.</p>
+    </div>
+    <div class="chap right" data-chap="3">
+      <span class="kicker" data-i18n="c3.k">04 · Tu piel</span>
+      <h2 data-i18n="c3.t">Arte que se queda contigo.</h2>
+      <p data-i18n="c3.p">Trabajamos solo con cita previa. Cuéntanos tu idea por WhatsApp o Instagram y la dibujamos juntos.</p>
+      <div class="row">
+        <a class="btn solid js-wa" href="https://wa.me/34637240205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span data-i18n="c3.wa">Pedir cita por WhatsApp</span></a>
+        <a class="btn ghost" href="https://www.instagram.com/la_xata_tattoostudio/" target="_blank" rel="noopener" data-i18n="c3.ig">Instagram</a>
+      </div>
+    </div>
+
+    <div class="rail" aria-hidden="true"><span>01</span><i></i><span>02</span><i></i><span>03</span><i></i><span>04</span></div>
+    <div class="hint" data-i18n="hint">Desliza</div>
+  </div>
+</section>
+
+<!-- ================= TRABAJOS ================= -->
+<section class="sec" id="trabajos">
+  <div class="sec-head reveal">
+    <span class="kicker" data-i18n="work.k">Trabajos</span>
+    <h2 data-i18n="work.t">Piel que habla por nosotros.</h2>
+    <p data-i18n="work.p">Una muestra reciente de lo que sale del estudio: realismo en blanco y negro, retratos y anime a todo color.</p>
+  </div>
+  <div class="gallery reveal">
+    <figure><img src="img/realismo-retrato.jpg" alt="Tatuaje realista de un niño abrazando a su perro" loading="lazy"><figcaption data-i18n="cap1">Retrato realista</figcaption></figure>
+    <figure><img src="img/anime-freezer.jpg" alt="Tatuaje de anime a color de Freezer" loading="lazy"><figcaption data-i18n="cap4">Anime a color</figcaption></figure>
+    <figure><img src="img/realismo-conejo.jpg" alt="Tatuaje realista de un conejo con rosas" loading="lazy"><figcaption data-i18n="cap2">Realismo</figcaption></figure>
+    <figure><img src="img/anime-goku.jpg" alt="Tatuaje de Goku niño en la pierna" loading="lazy"><figcaption data-i18n="cap5">Anime</figcaption></figure>
+    <figure><img src="img/realismo-esfinge.jpg" alt="Tatuaje realista de un gato esfinge" loading="lazy"><figcaption data-i18n="cap3">Realismo animal</figcaption></figure>
+    <figure><img src="img/anime-vegeta.jpg" alt="Tatuaje de Vegeta en la pierna" loading="lazy"><figcaption data-i18n="cap6">Anime</figcaption></figure>
+  </div>
+  <div class="gal-foot">
+    <span data-i18n="work.note">Fotos de nuestro Instagram. Pulsa para ampliar.</span>
+    <a class="btn ghost" href="https://www.instagram.com/la_xata_tattoostudio/" target="_blank" rel="noopener" data-i18n="work.more">Ver más en Instagram</a>
+  </div>
+</section>
+<dialog class="lb" id="lb"><button aria-label="Cerrar">×</button><img alt=""></dialog>
+
+<div class="divider"></div>
+
+<!-- ================= ESTILOS ================= -->
+<section class="sec" id="estilos">
+  <div class="sec-head reveal">
+    <span class="kicker" data-i18n="sty.k">Estilos</span>
+    <h2 data-i18n="sty.t">Lo que hacemos.</h2>
+  </div>
+  <div class="flash reveal">
+    <article class="card"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="5"/><path d="M20 2v6M20 32v6M2 20h6M32 20h6"/></svg>
+      <div class="num">01</div><h3 data-i18n="s1.t">Realismo</h3><p data-i18n="s1.p">Retratos, mascotas y escenas con sombras suaves y mucho contraste. Nuestra especialidad.</p></article>
+    <article class="card"><svg viewBox="0 0 40 40"><path d="M20 4c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19Z"/></svg>
+      <div class="num">02</div><h3 data-i18n="s2.t">Color</h3><p data-i18n="s2.p">Piezas vivas y saturadas que aguantan el paso del tiempo, del neotradicional al realismo en color.</p></article>
+    <article class="card"><svg viewBox="0 0 40 40"><path d="M6 34C14 26 18 10 34 6"/><path d="M10 34c6-4 10-9 12-14"/></svg>
+      <div class="num">03</div><h3 data-i18n="s3.t">Fine line</h3><p data-i18n="s3.p">Líneas finas, delicadas y precisas para piezas pequeñas, lettering y diseños minimalistas.</p></article>
+    <article class="card"><svg viewBox="0 0 40 40"><path d="M20 4l4 10 10 1-8 7 3 11-9-6-9 6 3-11-8-7 10-1Z"/></svg>
+      <div class="num">04</div><h3 data-i18n="s4.t">Anime y manga</h3><p data-i18n="s4.p">Tus personajes favoritos con fuerza y movimiento: Dragon Ball, shōnen, villanos y mucho más.</p></article>
+  </div>
+  <div class="feats reveal">
+    <article class="feat"><img src="img/cupon-regalo.jpg" alt="Cupones regalo de La Xata Tattoo Studio" loading="lazy">
+      <div><span class="kicker" data-i18n="f1.k">Regala tinta</span><h3 data-i18n="f1.t">Cupón regalo</h3>
+      <p data-i18n="f1.p">Una o dos sesiones en La Xata para quien tú quieras. Se pide y se canjea por WhatsApp.</p>
+      <a class="btn ghost js-wa" data-msg="gift" href="https://wa.me/34637240205" target="_blank" rel="noopener" data-i18n="f1.btn">Pedir un cupón</a></div></article>
+    <article class="feat"><img src="img/unas-diseno.jpg" alt="Cartel de uñas de diseño de La Xata" loading="lazy">
+      <div><span class="kicker" data-i18n="f2.k">Xata Family</span><h3 data-i18n="f2.t">Uñas de diseño</h3>
+      <p data-i18n="f2.p">Anime, manga, personajes, símbolos o algo dark y cañero, 100% personalizado. No hacemos uñas: hacemos arte en las uñas.</p>
+      <a class="btn ghost js-wa" data-msg="nails" href="https://wa.me/34637240205" target="_blank" rel="noopener" data-i18n="f2.btn">Reservar uñas</a></div></article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= ESTUDIO ================= -->
+<section class="sec" id="estudio">
+  <div class="studio">
+    <figure class="paper reveal" style="margin:0">
+      <div class="inv"><img src="img/logo-ancho.jpg" alt="Logotipo de La Xata: una fallera tatuando con el skyline de València" loading="lazy"></div>
+      <figcaption><span>La Xata Tattoo Studio</span><span>València · 46006</span></figcaption>
+    </figure>
+    <div class="studio-txt reveal">
+      <span class="kicker" data-i18n="stu.k">El estudio</span>
+      <h2 data-i18n="stu.t">Una fallera con máquina.</h2>
+      <p data-i18n="stu.p1">En València, «xata» se le dice a quien quieres. Así nos llamamos, y así tratamos a quien entra por la puerta: como de casa.</p>
+      <p data-i18n="stu.p2">Nuestra imagen lo cuenta todo: una fallera con peinado de rodetes y mantón, el brazo lleno de tinta y la máquina en la mano. Detrás, el Micalet y las cúpulas de la ciudad. Tradición valenciana y tatuaje de hoy, en Quatre Carreres, a un paso de Russafa.</p>
+      <a class="artist" href="https://www.instagram.com/nach0193_tattooart/" target="_blank" rel="noopener">
+        <img src="img/nacho-avatar.jpg" alt="" loading="lazy">
+        <span><small data-i18n="stu.by">Al frente</small><strong>@nach0193_tattooart</strong></span>
+      </a>
+      <ul class="facts">
+        <li data-i18n="stu.f1">Solo con cita previa</li>
+        <li data-i18n="stu.f2">Todos los días, de 16:00 a 22:00</li>
+        <li data-i18n="stu.f3">Espacio LGBTQ+ friendly</li>
+        <li data-i18n="stu.f4">Merch propio de La Xata</li>
+      </ul>
+      <div class="vlc"><b data-i18n="vlc.t">Fet a València</b><span data-i18n="vlc.p">De las Fallas a la piel: llevamos la ciudad en el logo y en cada pieza. Si tu idea tiene algo de aquí (una barraca, el Micalet, una flor de azahar, una fallera), la dibujamos contigo.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= OPINIONES ================= -->
+<section class="sec" id="opiniones">
+  <div class="rev-top reveal">
+    <div class="sec-head" style="margin:0">
+      <span class="kicker" data-i18n="rev.k">Opiniones</span>
+      <h2 data-i18n="rev.t">Lo que dice la gente.</h2>
+    </div>
+    <div class="score"><strong>4,8</strong><div><div class="stars">★★★★★</div><small data-i18n="rev.n">37 reseñas en Google</small></div></div>
+  </div>
+  <div class="quotes reveal">
+    <figure class="quote"><blockquote>Hoy era la primera vez que venía a este estudio y sin duda se convirtió en mi referencia. 100% profesional, muy atento y con enorme talento. Me sentí como en casa, son una gran familia.</blockquote><figcaption><b>★★★★★</b>Ana Cuesta · Google</figcaption></figure>
+    <figure class="quote"><blockquote>Estoy encantadísima con mi pieza de realismo en el muslo. Es un auténtico artista, cuida cada detalle.</blockquote><figcaption><b>★★★★★</b>azahara gomez · Google</figcaption></figure>
+    <figure class="quote"><blockquote>Muy buenos tatuadores, unos diseños impresionantes y muy buen ambiente. 100/10</blockquote><figcaption><b>★★★★★</b>Google</figcaption></figure>
+    <figure class="quote"><blockquote>Profesionalidad, talento y calidad humana.</blockquote><figcaption><b>★★★★★</b>Google</figcaption></figure>
+  </div>
+  <div class="gal-foot"><span data-i18n="rev.note">Reseñas reales de Google, en su idioma original.</span>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=La%20Xata%20TattooStudio%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2039%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="rev.more">Ver todas en Google</a></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= CUIDADOS ================= -->
+<section class="sec" id="cuidados">
+  <div class="sec-head reveal">
+    <span class="kicker" data-i18n="care.k">Cuidados</span>
+    <h2 data-i18n="care.t">Tu tatuaje, recién hecho.</h2>
+    <p data-i18n="care.p">Un tatuaje es una herida y hay que cuidarlo como tal. Estas son nuestras pautas durante la cicatrización.</p>
+  </div>
+  <div class="care reveal">
+    <div class="care-col"><h3><span data-i18n="care.h1s">SÍ</span><b data-i18n="care.h1" style="font-weight:400">Cuidados</b></h3>
+      <ol>
+        <li data-i18n="cu1">Retira el vendaje a las 2 o 3 horas.</li>
+        <li data-i18n="cu2">Lávalo con la mano, agua tibia y jabón neutro o antiséptico. Sin esponjas.</li>
+        <li data-i18n="cu3">Sécalo a toquecitos con papel de cocina.</li>
+        <li data-i18n="cu4">Nada de crema hasta el 4.º o 5.º día; después, una capa fina que solo brille.</li>
+        <li data-i18n="cu5">Llévalo al aire siempre que puedas; tápalo solo si es imprescindible.</li>
+        <li data-i18n="cu6">Las dos o tres primeras noches soltará tinta: es normal.</li>
+        <li data-i18n="cu7">Si el vendaje se pega, retíralo humedeciéndolo con agua.</li>
+        <li data-i18n="cu8">Hacia el 6.º o 7.º día empezará a pelarse: no arranques las costras ni lo rasques.</li>
+      </ol></div>
+    <div class="care-col no"><h3><span data-i18n="care.h2s">NO</span><b data-i18n="care.h2" style="font-weight:400">Normas</b></h3>
+      <ol>
+        <li data-i18n="no1">Ni agua oxigenada ni Betadine.</li>
+        <li data-i18n="no2">Ni colonias, ni maquillaje, ni toallitas húmedas sobre el tatuaje.</li>
+        <li data-i18n="no3">Nada de sol ni rayos UVA durante 15 días.</li>
+        <li data-i18n="no4">Ni piscina ni mar durante 15 días.</li>
+        <li data-i18n="no5">Evita la ropa que suelte pelusa mientras cicatriza.</li>
+      </ol></div>
+    <p class="warn" data-i18n="care.warn">Si notas cualquier complicación, consulta a tu médico. El cuidado del tatuaje es responsabilidad directa del cliente.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= CITA ================= -->
+<section class="sec" id="cita">
+  <div class="sec-head reveal">
+    <span class="kicker" data-i18n="ap.k">Pide cita</span>
+    <h2 data-i18n="ap.t">De la idea a la piel.</h2>
+    <p data-i18n="ap.p">No trabajamos sin reserva. Así es como funciona:</p>
+  </div>
+  <div class="steps reveal">
+    <div class="step"><div class="dot">1</div><h3 data-i18n="st1.t">Escríbenos</h3><p data-i18n="st1.p">Por WhatsApp o Instagram: cuéntanos tu idea, la zona y el tamaño. Si tienes referencias, mándalas.</p></div>
+    <div class="step"><div class="dot">2</div><h3 data-i18n="st2.t">Diseñamos</h3><p data-i18n="st2.p">Preparamos tu diseño y buscamos una fecha que te venga bien.</p></div>
+    <div class="step"><div class="dot">3</div><h3 data-i18n="st3.t">Tatuamos</h3><p data-i18n="st3.p">Vienes al estudio y hacemos la sesión con calma, cuidando cada detalle.</p></div>
+    <div class="step"><div class="dot">4</div><h3 data-i18n="st4.t">Lo cuidas</h3><p data-i18n="st4.p">Te explicamos los cuidados para que cicatrice perfecto y dure toda la vida.</p></div>
+  </div>
+  <div class="cta-row reveal">
+    <a class="btn solid js-wa" href="https://wa.me/34637240205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp · 637 24 02 05</a>
+    <a class="btn ghost" href="tel:+34614528067"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span data-i18n="ap.call">Llamar</span>&nbsp;· 614 52 80 67</a>
+    <a class="btn ghost" href="https://www.instagram.com/la_xata_tattoostudio/" target="_blank" rel="noopener">Instagram · @la_xata_tattoostudio</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= UBICACION ================= -->
+<section class="sec" id="ubicacion">
+  <div class="sec-head reveal">
+    <span class="kicker" data-i18n="loc.k">Dónde estamos</span>
+    <h2 data-i18n="loc.t">Quatre Carreres, València.</h2>
+  </div>
+  <div class="loc reveal">
+    <div class="map"><iframe title="Mapa de La Xata Tattoo Studio" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=La%20Xata%20TattooStudio%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2039%2C%2046006%20Val%C3%A8ncia&z=16&output=embed"></iframe></div>
+    <div class="info">
+      <div><span class="lbl" data-i18n="loc.addr">Dirección</span><address>Carrer de Pere Aleixandre, 39<br>46006 València</address></div>
+      <div class="status" id="status"><i></i><span>—</span></div>
+      <div><span class="lbl" data-i18n="loc.hours">Horario · solo con cita previa</span>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td data-i18n="d1">Lunes</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="2"><td data-i18n="d2">Martes</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="3"><td data-i18n="d3">Miércoles</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="4"><td data-i18n="d4">Jueves</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="5"><td data-i18n="d5">Viernes</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="6"><td data-i18n="d6">Sábado</td><td>16:00 – 22:00</td></tr>
+          <tr data-d="0"><td data-i18n="d0">Domingo</td><td>16:00 – 22:00</td></tr>
+        </table></div>
+      <div class="row">
+        <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=La%20Xata%20TattooStudio%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2039%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="loc.maps">Abrir en Google Maps</a>
+        <a class="btn ghost" href="tel:+34614528067" data-i18n="ap.call">Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-marca.jpg" alt="La Xata Tattoo Studio">
+  <nav>
+    <a href="https://www.instagram.com/la_xata_tattoostudio/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.instagram.com/nach0193_tattooart/" target="_blank" rel="noopener">@nach0193_tattooart</a>
+    <a class="js-wa" href="https://wa.me/34637240205" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="tel:+34614528067">614 52 80 67</a>
+  </nav>
+  <span>© 2026 La Xata Tattoo Studio · València</span>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn ghost" href="tel:+34614528067" style="background:rgba(12,11,10,.92)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span data-i18n="ap.call">Llamar</span></a>
+  <a class="btn solid js-wa" href="https://wa.me/34637240205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>WhatsApp</a>
+</div>
+
+<!-- ================= i18n + UI ================= -->
+<script>
+const I18N = {
+  en: {
+    "nav.work":"Work","nav.styles":"Styles","nav.studio":"The studio","nav.care":"Aftercare","nav.where":"Find us","nav.cta":"Book now",
+    "tag.frame":"Frame","tag.coils":"Coils","tag.arm":"Armature bar","tag.springs":"Springs","tag.contact":"Contact screw","tag.tube":"Tube & grip","tag.needle":"Needle","tag.cord":"Clip cord",
+    "c0.k":"Tattoo Studio · Valencia","c0.t":"It all starts with a line.","c0.p":"Before the ink there's a drawing. We listen to your idea and turn it into a piece nobody else will wear.","c0.rating":"4.8 on Google · 37 reviews",
+    "c1.k":"02 · The machine","c1.t":"The old-school way.","c1.p":"The same coil machine our fallera holds in her hand. Classic technique, patience and an obsession with detail in realism, colour and fine line.",
+    "c2.k":"03 · Up close","c2.t":"Every part matters.","c2.p":"Just like the machine, nothing in your tattoo is there by accident: shading, contrast and lines made to last a lifetime.",
+    "c3.k":"04 · Your skin","c3.t":"Art that stays with you.","c3.p":"Appointments only. Tell us your idea on WhatsApp or Instagram and we'll draw it together.","c3.wa":"Book on WhatsApp","c3.ig":"Instagram",
+    "hint":"Scroll",
+    "work.k":"Work","work.t":"Skin that speaks for us.","work.p":"A recent selection of what comes out of the studio: black & grey realism, portraits and full-colour anime.","work.note":"Photos from our Instagram. Tap to enlarge.","work.more":"See more on Instagram",
+    "cap1":"Realistic portrait","cap2":"Realism","cap3":"Animal realism","cap4":"Colour anime","cap5":"Anime","cap6":"Anime",
+    "sty.k":"Styles","sty.t":"What we do.",
+    "s1.t":"Realism","s1.p":"Portraits, pets and scenes with soft shading and strong contrast. Our speciality.",
+    "s2.t":"Colour","s2.p":"Vivid, saturated pieces that stand the test of time, from neo-traditional to colour realism.",
+    "s3.t":"Fine line","s3.p":"Thin, delicate and precise lines for small pieces, lettering and minimalist designs.",
+    "s4.t":"Anime & manga","s4.p":"Your favourite characters with power and movement: Dragon Ball, shōnen, villains and much more.",
+    "f1.k":"Gift some ink","f1.t":"Gift voucher","f1.p":"One or two sessions at La Xata for whoever you like. Order and redeem it on WhatsApp.","f1.btn":"Get a voucher",
+    "f2.k":"Xata Family","f2.t":"Nail art","f2.p":"Anime, manga, characters, symbols or something dark and bold, 100% custom. We don't do nails, we do art on nails.","f2.btn":"Book nails",
+    "stu.k":"The studio","stu.t":"A fallera with a machine.","stu.p1":"In Valencia, «xata» is what you call someone you're fond of. That's our name, and that's how we treat everyone who walks in: like family.","stu.p2":"Our logo says it all: a fallera with her traditional hair buns and shawl, an arm full of ink and a tattoo machine in her hand. Behind her, the Micalet and the city's domes. Valencian tradition and modern tattooing, in Quatre Carreres, a stone's throw from Russafa.","stu.by":"Led by",
+    "stu.f1":"Appointments only","stu.f2":"Every day, 4 pm to 10 pm","stu.f3":"LGBTQ+ friendly space","stu.f4":"Our own La Xata merch",
+    "vlc.t":"Fet a València","vlc.p":"From the Fallas to your skin: we carry the city in our logo and in every piece. If your idea has something local in it (a barraca, the Micalet, orange blossom, a fallera), we'll draw it with you.",
+    "rev.k":"Reviews","rev.t":"What people say.","rev.n":"37 reviews on Google","rev.note":"Real Google reviews, in their original Spanish.","rev.more":"See all on Google",
+    "care.k":"Aftercare","care.t":"Your fresh tattoo.","care.p":"A tattoo is a wound and needs to be treated like one. These are our guidelines while it heals.","care.h1s":"DO","care.h1":"Care","care.h2s":"DON'T","care.h2":"Rules",
+    "cu1":"Remove the bandage after 2 to 3 hours.","cu2":"Wash it by hand with lukewarm water and neutral or antiseptic soap. No sponges.","cu3":"Pat it dry with kitchen paper.","cu4":"No cream until day 4 or 5; after that, a thin layer that just makes it shine.","cu5":"Leave it uncovered whenever you can; only cover it if you really have to.","cu6":"It will release ink for the first two or three nights: that's normal.","cu7":"If the bandage sticks, wet it with water to remove it.","cu8":"Around day 6 or 7 it will start peeling: don't pick the scabs or scratch it.",
+    "no1":"No hydrogen peroxide or Betadine.","no2":"No cologne, make-up or wet wipes on the tattoo.","no3":"No sun or UV for 15 days.","no4":"No pool or sea for 15 days.","no5":"Avoid clothes that shed fluff while it heals.",
+    "care.warn":"If you notice any complication, see your doctor. Tattoo aftercare is the client's direct responsibility.",
+    "ap.k":"Book","ap.t":"From idea to skin.","ap.p":"We don't work without a booking. This is how it works:",
+    "st1.t":"Message us","st1.p":"On WhatsApp or Instagram: tell us your idea, the placement and size. Send references if you have them.","st2.t":"We design","st2.p":"We prepare your design and find a date that suits you.","st3.t":"We tattoo","st3.p":"You come to the studio and we take our time, taking care of every detail.","st4.t":"You look after it","st4.p":"We explain the aftercare so it heals perfectly and lasts a lifetime.",
+    "ap.call":"Call",
+    "loc.k":"Find us","loc.t":"Quatre Carreres, Valencia.","loc.addr":"Address","loc.hours":"Opening hours · appointments only","loc.maps":"Open in Google Maps",
+    "d1":"Monday","d2":"Tuesday","d3":"Wednesday","d4":"Thursday","d5":"Friday","d6":"Saturday","d0":"Sunday",
+    "st.open":"Open now · until 10 pm","st.before":"Closed · opens today at 4 pm","st.after":"Closed · opens tomorrow at 4 pm",
+    "wa.default":"Hi La Xata! I'd like to book a tattoo appointment.","wa.gift":"Hi La Xata! I'd like a gift voucher.","wa.nails":"Hi La Xata! I'd like to book nail art."
+  },
+  va: {
+    "nav.work":"Treballs","nav.styles":"Estils","nav.studio":"L'estudi","nav.care":"Cures","nav.where":"On som","nav.cta":"Demana cita",
+    "tag.frame":"Bastidor","tag.coils":"Bobines","tag.arm":"Armadura","tag.springs":"Molls","tag.contact":"Caragol de contacte","tag.tube":"Tub i grip","tag.needle":"Agulla","tag.cord":"Clip cord",
+    "c0.k":"Tattoo Studio · València","c0.t":"Tot comença amb una línia.","c0.p":"Abans de la tinta hi ha un dibuix. Escoltem la teua idea i la convertim en una peça que només portaràs tu.","c0.rating":"4,8 a Google · 37 ressenyes",
+    "c1.k":"02 · La màquina","c1.t":"La de tota la vida.","c1.p":"La mateixa màquina de bobines que sosté la nostra fallera. Tècnica clàssica, paciència i obsessió pel detall en realisme, color i fine line.",
+    "c2.k":"03 · Al detall","c2.t":"Cada peça compta.","c2.p":"Com en la màquina, en el teu tatuatge no sobra res: ombres, contrast i línies pensades per a durar tota la vida.",
+    "c3.k":"04 · La teua pell","c3.t":"Art que es queda amb tu.","c3.p":"Treballem només amb cita prèvia. Conta'ns la teua idea per WhatsApp o Instagram i la dibuixem junts.","c3.wa":"Demanar cita per WhatsApp","c3.ig":"Instagram",
+    "hint":"Llisca",
+    "work.k":"Treballs","work.t":"Pell que parla per nosaltres.","work.p":"Una mostra recent del que ix de l'estudi: realisme en blanc i negre, retrats i anime a tot color.","work.note":"Fotos del nostre Instagram. Prem per a ampliar.","work.more":"Veure'n més a Instagram",
+    "cap1":"Retrat realista","cap2":"Realisme","cap3":"Realisme animal","cap4":"Anime a color","cap5":"Anime","cap6":"Anime",
+    "sty.k":"Estils","sty.t":"El que fem.",
+    "s1.t":"Realisme","s1.p":"Retrats, mascotes i escenes amb ombres suaus i molt de contrast. La nostra especialitat.",
+    "s2.t":"Color","s2.p":"Peces vives i saturades que aguanten el pas del temps, del neotradicional al realisme en color.",
+    "s3.t":"Fine line","s3.p":"Línies fines, delicades i precises per a peces menudes, lettering i dissenys minimalistes.",
+    "s4.t":"Anime i manga","s4.p":"Els teus personatges preferits amb força i moviment: Dragon Ball, shōnen, dolents i molt més.",
+    "f1.k":"Regala tinta","f1.t":"Val regal","f1.p":"Una o dues sessions a La Xata per a qui tu vulgues. Es demana i es bescanvia per WhatsApp.","f1.btn":"Demanar un val",
+    "f2.k":"Xata Family","f2.t":"Ungles de disseny","f2.p":"Anime, manga, personatges, símbols o alguna cosa dark i canyera, 100% personalitzat. No fem ungles: fem art en les ungles.","f2.btn":"Reservar ungles",
+    "stu.k":"L'estudi","stu.t":"Una fallera amb màquina.","stu.p1":"A València, «xata» li diem a qui estimem. Així ens diem, i així tractem qui entra per la porta: com si fora de casa.","stu.p2":"La nostra imatge ho conta tot: una fallera amb pentinat de rodets i mantó, el braç ple de tinta i la màquina a la mà. Darrere, el Micalet i les cúpules de la ciutat. Tradició valenciana i tatuatge d'ara, a Quatre Carreres, a un pas de Russafa.","stu.by":"Al capdavant",
+    "stu.f1":"Només amb cita prèvia","stu.f2":"Tots els dies, de 16:00 a 22:00","stu.f3":"Espai LGBTQ+ friendly","stu.f4":"Marxandatge propi de La Xata",
+    "vlc.t":"Fet a València","vlc.p":"De les Falles a la pell: portem la ciutat en el logo i en cada peça. Si la teua idea té alguna cosa d'ací (una barraca, el Micalet, flor de taronger, una fallera), la dibuixem amb tu.",
+    "rev.k":"Opinions","rev.t":"El que diu la gent.","rev.n":"37 ressenyes a Google","rev.note":"Ressenyes reals de Google, en el seu idioma original.","rev.more":"Veure-les totes a Google",
+    "care.k":"Cures","care.t":"El teu tatuatge, acabat de fer.","care.p":"Un tatuatge és una ferida i cal cuidar-lo com a tal. Estes són les nostres pautes durant la cicatrització.","care.h1s":"SÍ","care.h1":"Cures","care.h2s":"NO","care.h2":"Normes",
+    "cu1":"Lleva el vendatge a les 2 o 3 hores.","cu2":"Llava'l amb la mà, aigua tèbia i sabó neutre o antisèptic. Sense esponges.","cu3":"Eixuga'l a copets amb paper de cuina.","cu4":"Res de crema fins al 4t o 5é dia; després, una capa fina que només brille.","cu5":"Porta'l a l'aire sempre que pugues; tapa'l només si és imprescindible.","cu6":"Les dues o tres primeres nits deixarà anar tinta: és normal.","cu7":"Si el vendatge s'apega, lleva'l humitejant-lo amb aigua.","cu8":"Cap al 6é o 7é dia començarà a pelar-se: no arranques les crostes ni el rasques.",
+    "no1":"Ni aigua oxigenada ni Betadine.","no2":"Ni colònies, ni maquillatge, ni tovalloletes humides sobre el tatuatge.","no3":"Res de sol ni raigs UVA durant 15 dies.","no4":"Ni piscina ni mar durant 15 dies.","no5":"Evita la roba que solte borrissol mentre cicatritza.",
+    "care.warn":"Si notes qualsevol complicació, consulta el teu metge. La cura del tatuatge és responsabilitat directa del client.",
+    "ap.k":"Demana cita","ap.t":"De la idea a la pell.","ap.p":"No treballem sense reserva. Així és com funciona:",
+    "st1.t":"Escriu-nos","st1.p":"Per WhatsApp o Instagram: conta'ns la teua idea, la zona i la mida. Si tens referències, envia-les.","st2.t":"Dissenyem","st2.p":"Preparem el teu disseny i busquem una data que et vaja bé.","st3.t":"Tatuem","st3.p":"Vens a l'estudi i fem la sessió amb calma, cuidant cada detall.","st4.t":"El cuides","st4.p":"T'expliquem les cures perquè cicatritze perfecte i dure tota la vida.",
+    "ap.call":"Telefonar",
+    "loc.k":"On som","loc.t":"Quatre Carreres, València.","loc.addr":"Adreça","loc.hours":"Horari · només amb cita prèvia","loc.maps":"Obrir a Google Maps",
+    "d1":"Dilluns","d2":"Dimarts","d3":"Dimecres","d4":"Dijous","d5":"Divendres","d6":"Dissabte","d0":"Diumenge",
+    "st.open":"Obert ara · fins a les 22:00","st.before":"Tancat · obri hui a les 16:00","st.after":"Tancat · obri demà a les 16:00",
+    "wa.default":"Hola La Xata! Voldria demanar cita per a un tatuatge.","wa.gift":"Hola La Xata! Voldria un val regal.","wa.nails":"Hola La Xata! Voldria reservar ungles de disseny."
+  },
+  es: {
+    "st.open":"Abierto ahora · hasta las 22:00","st.before":"Cerrado · abre hoy a las 16:00","st.after":"Cerrado · abre mañana a las 16:00",
+    "wa.default":"¡Hola La Xata! Quería pedir cita para un tatuaje.","wa.gift":"¡Hola La Xata! Quería un cupón regalo.","wa.nails":"¡Hola La Xata! Quería reservar uñas de diseño."
+  }
+};
+// Spanish strings are read from the HTML itself
+document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(!(k in I18N.es)) I18N.es[k]=el.innerHTML; });
+
+let LANG = 'es';
+function t(k){ return (I18N[LANG]&&I18N[LANG][k]) ?? I18N.es[k] ?? k; }
+function setLang(l){
+  LANG = I18N[l] ? l : 'es';
+  document.documentElement.lang = LANG==='va' ? 'ca-valencia' : LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===LANG));
+  document.querySelectorAll('.js-wa').forEach(a=>{ a.href='https://wa.me/34637240205?text='+encodeURIComponent(t('wa.'+(a.dataset.msg||'default'))); });
+  try{ localStorage.setItem('xata-lang', LANG); }catch(e){}
+  updateStatus();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+// Open now (Europe/Madrid), every day 16:00-22:00
+function updateStatus(){
+  const el=document.getElementById('status'); if(!el) return;
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const get=ty=>parts.find(p=>p.type===ty).value;
+  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+  const mins=(+get('hour')%24)*60+(+get('minute'));
+  const open=mins>=960 && mins<1320;
+  el.classList.toggle('open',open);
+  el.querySelector('span').textContent = open ? t('st.open') : (mins<960 ? t('st.before') : t('st.after'));
+  document.querySelectorAll('#hours tr').forEach(tr=>tr.classList.toggle('today', +tr.dataset.d===day));
+}
+setInterval(updateStatus,60000);
+
+let saved=null; try{ saved=localStorage.getItem('xata-lang'); }catch(e){}
+const nav=(navigator.language||'es').toLowerCase();
+setLang(saved || (nav.startsWith('ca')||nav.includes('valenc') ? 'va' : nav.startsWith('en') ? 'en' : 'es'));
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Mobile bar: hidden when the contact sections are on screen
+const mbar=document.getElementById('mbar'); const vis=new Set();
+const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)); mbar.classList.toggle('hide', vis.size>0); },{threshold:.15});
+['cita','ubicacion'].forEach(id=>io2.observe(document.getElementById(id)));
+
+// Lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gallery figure').forEach(f=>f.addEventListener('click',()=>{ const i=f.querySelector('img'); lb.querySelector('img').src=i.src; lb.querySelector('img').alt=i.alt; lb.showModal(); }));
+lb.addEventListener('click',()=>lb.close());
+</script>
+
+<!-- ================= 3D ================= -->
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduced) document.documentElement.classList.add('reduced');
+
+function hasWebGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if (!hasWebGL()) { document.documentElement.classList.add('no-webgl'); }
+else init();
+
+function init(){
+const canvas = document.getElementById('scene');
+const stage = canvas.parentElement;
+const intro = document.getElementById('intro');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+const key = new THREE.DirectionalLight(0xffe2b0, 2.4); key.position.set(6, 10, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0xc9a24a, 3.0); rim.position.set(-8, 4, -10); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+// ---------- materials ----------
+function coilTexture(){
+  const c=document.createElement('canvas'); c.width=64; c.height=256; const g=c.getContext('2d');
+  for(let y=0;y<256;y+=4){ const v=150+Math.random()*40; g.fillStyle=`rgb(${v+40},${v-40},${v-95})`; g.fillRect(0,y,64,3); g.fillStyle='rgb(70,30,10)'; g.fillRect(0,y+3,64,1); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(6,1); return t;
+}
+const mats = [];
+function mat(o){ const m=new THREE.MeshStandardMaterial({transparent:true, ...o}); mats.push(m); return m; }
+const M = {
+  frame: mat({ color:0x1b1a1c, metalness:.85, roughness:.32 }),
+  brass: mat({ color:0xc9a24a, metalness:1, roughness:.28 }),
+  steel: mat({ color:0xd4d7da, metalness:1, roughness:.2 }),
+  coil:  mat({ map:coilTexture(), metalness:.75, roughness:.38 }),
+  grip:  mat({ color:0x141414, metalness:.4, roughness:.55 }),
+  rubber:mat({ color:0xa8302b, metalness:0, roughness:.6 }),
+  cord:  mat({ color:0xc9a24a, metalness:.6, roughness:.35 }),
+};
+const FRAME_DARK = new THREE.Color(0x1b1a1c), FRAME_GOLD = new THREE.Color(0xb8893a);
+
+// ---------- model: classic coil tattoo machine ----------
+const machine = new THREE.Group(); scene.add(machine);
+const parts = {};
+function part(name, dir, anchor){
+  const g = new THREE.Group(); g.name=name; machine.add(g);
+  const a = new THREE.Object3D(); a.position.copy(anchor); g.add(a);
+  parts[name] = { g, dir:new THREE.Vector3(...dir), anchor:a };
+  return g;
+}
+function add(g, geo, m, x=0,y=0,z=0, rx=0,ry=0,rz=0){ const mesh=new THREE.Mesh(geo,m); mesh.position.set(x,y,z); mesh.rotation.set(rx,ry,rz); g.add(mesh); return mesh; }
+const cyl=(r1,r2,h,s=40)=>new THREE.CylinderGeometry(r1,r2,h,s);
+
+// Frame
+{
+  const g = part('frame', [0,-.3,-1.6], new THREE.Vector3(2.7,2.2,.3));
+  const s = new THREE.Shape();
+  s.moveTo(-3.0,-0.2); s.lineTo(-3.0,0.9); s.lineTo(-2.05,0.9); s.quadraticCurveTo(-1.85,0.6,-1.55,0.6);
+  s.lineTo(2.0,0.6); s.lineTo(2.0,4.15); s.quadraticCurveTo(2.0,4.6,2.45,4.6); s.lineTo(3.1,4.6);
+  s.lineTo(3.1,0.3); s.quadraticCurveTo(3.1,-0.4,2.4,-0.4); s.lineTo(-1.6,-0.4); s.quadraticCurveTo(-2.1,-0.4,-2.4,-0.2); s.lineTo(-3.0,-0.2);
+  const h1=new THREE.Path(); h1.absarc(2.55,2.5,0.24,0,Math.PI*2,true); s.holes.push(h1);
+  const h2=new THREE.Path(); h2.absarc(2.55,1.45,0.16,0,Math.PI*2,true); s.holes.push(h2);
+  const h3=new THREE.Path(); h3.absarc(0.2,0.1,0.18,0,Math.PI*2,true); s.holes.push(h3);
+  const geo = new THREE.ExtrudeGeometry(s,{depth:.46, bevelEnabled:true, bevelThickness:.06, bevelSize:.06, bevelSegments:3, curveSegments:28});
+  geo.translate(0,0,-.23);
+  add(g, geo, M.frame);
+  add(g, cyl(.11,.11,.7,20), M.brass, -3.2,.35,0, 0,0,Math.PI/2);
+  add(g, cyl(.22,.22,.14,24), M.brass, -3.58,.35,0, 0,0,Math.PI/2);
+}
+// Coils
+function coil(name, x, dir, anchorDx){
+  const g = part(name, dir, new THREE.Vector3(anchorDx,0,.7)); g.position.set(x,1.8,0);
+  add(g, cyl(.62,.62,2.1), M.coil);
+  add(g, cyl(.75,.75,.16), M.brass, 0,1.12,0);
+  add(g, cyl(.75,.75,.16), M.brass, 0,-1.12,0);
+  add(g, cyl(.26,.26,.2,24), M.steel, 0,1.28,0);
+  return g;
+}
+coil('coilFront', -0.75, [-.5,.1,1.7], -.6);
+coil('coilRear', 0.95, [.5,.1,1.7], .6);
+// Armature bar
+{
+  const g = part('armature', [0,1.5,.7], new THREE.Vector3(-2.2,3.33,.3));
+  add(g, new THREE.BoxGeometry(3.75,.24,.58), M.steel, -0.875,3.33,0);
+  add(g, cyl(.13,.13,.42,20), M.brass, -2.6,3.33,0);
+}
+// Springs
+{
+  const g = part('springs', [.5,2.1,.2], new THREE.Vector3(.4,3.55,0));
+  add(g, new THREE.BoxGeometry(1.1,.06,.46), M.brass, 1.5,3.33,0);
+  add(g, new THREE.BoxGeometry(1.5,.05,.44), M.brass, 0.3,3.55,0, 0,0,.06);
+  add(g, cyl(.12,.12,.6,16), M.steel, 2.05,3.33,0, Math.PI/2,0,0);
+}
+// Contact screw + binding post
+{
+  const g = part('contact', [.5,2.9,-.5], new THREE.Vector3(.4,4.7,0));
+  add(g, new THREE.BoxGeometry(2.3,.26,.42), M.frame, 1.25,4.45,0);
+  add(g, cyl(.09,.09,1.15,16), M.steel, .4,4.12,0);
+  add(g, cyl(.22,.22,.22,6), M.brass, .4,4.72,0);
+  add(g, cyl(.15,.15,.12,16), M.brass, .4,3.6,0);
+}
+// Tube + grip + tip
+{
+  const g = part('tube', [-1.7,-1.0,.5], new THREE.Vector3(-2.6,-3,.45));
+  add(g, cyl(.17,.17,2.9,24), M.steel, -2.6,-0.55,0);
+  add(g, cyl(.43,.43,2.7,40), M.grip, -2.6,-2.95,0);
+  for(let i=0;i<9;i++) add(g, new THREE.TorusGeometry(.44,.025,8,40), M.steel, -2.6,-1.8-i*.28,0, Math.PI/2,0,0);
+  add(g, cyl(.3,.07,1.4,32), M.steel, -2.6,-5.0,0);
+}
+// Needle + rubber band
+{
+  const g = part('needle', [-2.4,.2,1.4], new THREE.Vector3(-2.6,-5.6,0));
+  add(g, cyl(.035,.035,9.4,10), M.steel, -2.6,-1.4,0);
+  add(g, new THREE.ConeGeometry(.035,.14,10), M.steel, -2.6,-6.17,0, Math.PI,0,0);
+  const band = add(g, new THREE.TorusGeometry(.32,.055,10,40), M.rubber, -2.25,2.75,0, Math.PI/2,0,0);
+  band.scale.set(1.9,1,1);
+}
+// Clip cord
+{
+  const g = part('cord', [1.9,-.4,0], new THREE.Vector3(4.8,-1.4,.9));
+  add(g, cyl(.16,.16,.55,20), M.brass, 3.4,1.3,0, 0,0,Math.PI/2);
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(3.65,1.3,0), new THREE.Vector3(4.5,.8,.4), new THREE.Vector3(4.8,-1.4,.9),
+    new THREE.Vector3(4.1,-3.2,.5), new THREE.Vector3(4.9,-4.8,-.3), new THREE.Vector3(6.2,-5.6,-.8)]);
+  add(g, new THREE.TubeGeometry(curve,120,.07,10), M.cord);
+}
+
+// Wireframe twin (for the sketch chapter)
+const wireMat = new THREE.LineBasicMaterial({ color:0xe6c97f, transparent:true, opacity:1 });
+const meshes=[]; machine.traverse(o=>{ if(o.isMesh) meshes.push(o); });
+meshes.forEach(o=>o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), wireMat)));
+
+machine.rotation.set(0, 0, -0.32);
+machine.position.set(0, 0.6, 0);
+Object.values(parts).forEach(p=>p.base=p.g.position.clone());
+
+// ---------- skin + ink line (last chapter) ----------
+machine.updateMatrixWorld(true);
+const tip0 = machine.localToWorld(new THREE.Vector3(-2.6,-6.24,0));
+function skinTexture(){
+  const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
+  const gr=g.createRadialGradient(128,128,10,128,128,128); gr.addColorStop(0,'rgba(233,212,186,1)'); gr.addColorStop(.6,'rgba(220,196,166,.9)'); gr.addColorStop(1,'rgba(220,196,166,0)');
+  g.fillStyle=gr; g.fillRect(0,0,256,256); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+const skinMat = new THREE.MeshStandardMaterial({ map:skinTexture(), transparent:true, opacity:0, roughness:.85, metalness:0, depthWrite:false });
+const skin = new THREE.Mesh(new THREE.CircleGeometry(3.6,64), skinMat);
+skin.rotation.x = -Math.PI/2; scene.add(skin);
+
+// rose-like spiral the needle draws (relative to its centre)
+const N=700, rel=[];
+for(let i=0;i<=N;i++){
+  const u=i/N, th=u*Math.PI*5.2, r=0.12+u*1.55 + 0.12*Math.sin(th*3);
+  rel.push(new THREE.Vector3(Math.cos(th)*r, 0, Math.sin(th)*r));
+}
+const center = new THREE.Vector3(tip0.x - rel[0].x, tip0.y, tip0.z - rel[0].z);
+skin.position.set(center.x, tip0.y-0.02, center.z);
+const inkCurve = new THREE.CatmullRomCurve3(rel.map(p=>p.clone().add(center).setY(tip0.y+0.01)));
+const RAD=6, SEG=N;
+const inkGeo = new THREE.TubeGeometry(inkCurve, SEG, 0.045, RAD, false);
+const inkMat = new THREE.MeshStandardMaterial({ color:0x15110e, roughness:.35, metalness:.1, transparent:true, opacity:0 });
+const ink = new THREE.Mesh(inkGeo, inkMat); scene.add(ink);
+inkGeo.setDrawRange(0,0);
+
+// ---------- helpers ----------
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth=(a,b,v)=>{ const x=clamp((v-a)/(b-a)); return x*x*(3-2*x); };
+const lerp=(a,b,t)=>a+(b-a)*t;
+const machineCenter = new THREE.Vector3(0,-0.4,0);
+
+let W=1,H=1,mobile=false;
+function resize(){
+  W=stage.clientWidth; H=stage.clientHeight; mobile = W<=760;
+  renderer.setSize(W,H,false);
+  camera.aspect=W/H; camera.fov = mobile ? 52 : 40; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const chaps=[...document.querySelectorAll('.chap')];
+const tags=[...document.querySelectorAll('.tag')];
+const rail=document.querySelectorAll('.rail span'), railI=document.querySelectorAll('.rail i');
+const hint=document.querySelector('.hint');
+const svg=document.getElementById('leaders');
+const lines=tags.map(()=>{ const l=document.createElementNS('http://www.w3.org/2000/svg','line'); const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',3); svg.append(l,c); return {l,c}; });
+
+function progress(){
+  const r=intro.getBoundingClientRect(); const total=intro.offsetHeight-innerHeight;
+  return clamp(-r.top/Math.max(1,total));
+}
+let p=progress(), last=performance.now();
+const tmp=new THREE.Vector3();
+function orbit(angle, radius, height){ return new THREE.Vector3(Math.sin(angle)*radius, height, Math.cos(angle)*radius).add(machineCenter); }
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  const pT=progress();
+  p = reduced ? pT : lerp(p, pT, 1-Math.pow(.0009, dt));
+  const c=p*4, i=Math.min(3,Math.floor(c)), f=c-i;
+  const dist = mobile ? 1.45 : 1;
+
+  let wire=1, solid=0, frameGold=0, explode=0, skinA=0, draw=0;
+  let pos, tgt=machineCenter.clone();
+  const a0=-.35, a1=.35, R=21*dist;
+  if(i===0){
+    solid=smooth(.35,.95,f); wire=1-smooth(.55,1,f)*.9;
+    pos=orbit(lerp(a0,a1,f), lerp(R*1.08,R,f), lerp(.4,2.2,f));
+  } else if(i===1){
+    solid=1; wire=.1*(1-smooth(0,.3,f)); frameGold=smooth(.25,.75,f);
+    pos=orbit(a1+f*Math.PI*2, R, 2.2+Math.sin(f*Math.PI)*2.2);
+  } else if(i===2){
+    solid=1; wire=0; frameGold=1;
+    explode = smooth(0,.35,f)*(1-smooth(.82,1,f));
+    pos=orbit(a1+Math.sin(f*Math.PI)*.35, R*(1+.62*Math.sin(Math.PI*clamp(f*1.15))), 2.2);
+  } else {
+    solid=1; wire=0; frameGold=1;
+    skinA=smooth(0,.25,f); draw=smooth(.18,.98,f);
+    const start=orbit(a1, R, 2.2);
+    const macro=new THREE.Vector3(center.x+3.2*dist, center.y+4.6*dist, center.z+6.4*dist);
+    const k=smooth(0,.55,f);
+    pos=start.lerp(macro,k);
+    tgt=machineCenter.clone().lerp(new THREE.Vector3(center.x+.2,center.y+.6,center.z),k);
+  }
+
+  mats.forEach(m=>{ m.opacity=solid; m.depthWrite=solid>.5; m.visible=solid>.01; });
+  wireMat.opacity=wire; wireMat.visible=wire>.01;
+  M.frame.color.copy(FRAME_DARK).lerp(FRAME_GOLD, frameGold);
+  M.frame.metalness=.85+.15*frameGold; M.frame.roughness=.32-.08*frameGold;
+
+  for(const k in parts){ const pr=parts[k]; pr.g.position.copy(pr.base).addScaledVector(pr.dir, explode*1.25); }
+
+  const n=Math.floor(draw*SEG);
+  inkGeo.setDrawRange(0, n*RAD*6);
+  skinMat.opacity=skinA*.95; inkMat.opacity=skinA;
+  skin.visible = ink.visible = skinA>.01;
+  if(i===3){
+    const pt=inkCurve.getPoint(clamp(draw,0,1));
+    const lift = 0.35*(1-smooth(.1,.2,f));
+    machine.position.set(pt.x - tip0.x, .6 + lift, pt.z - tip0.z);
+  } else machine.position.set(0,.6,0);
+  const buzz = (!reduced && i===3 && draw>0 && draw<1) ? Math.sin(now*.09)*.025 : 0;
+  parts.needle.g.position.y = parts.needle.base.y + buzz;
+  if(!reduced && i<2) machine.position.y += Math.sin(now*.0011)*.08;
+
+  camera.position.copy(pos); camera.lookAt(tgt);
+
+  if(mobile){ camera.setViewOffset(W,H,0,H*.2,W,H); }
+  else {
+    const side=[-1,1,-1,1]; // text left => object right
+    let s=side[i];
+    if(f>.88 && i<3) s=lerp(side[i],side[i+1],smooth(.88,1,f));
+    camera.setViewOffset(W,H,s*W*.19,0,W,H);
+  }
+
+  renderer.render(scene,camera);
+
+  chaps.forEach((el,k)=>{
+    let o=0;
+    if(k===i) o = (k===0 ? 1 : smooth(.04,.16,f)) * (k===3 ? 1 : 1-smooth(.8,.94,f));
+    el.style.opacity=o.toFixed(3); el.classList.toggle('on',o>.5);
+    el.style.transform = mobile ? `translateY(${((1-o)*16).toFixed(1)}px)` : `translateY(calc(-50% + ${((1-o)*24).toFixed(1)}px))`;
+  });
+  rail.forEach((s,k)=>s.classList.toggle('on',k<=i));
+  railI.forEach((r,k)=>r.style.setProperty('--f', clamp(c-k).toFixed(3)));
+  hint.style.opacity = p>.02 ? 0 : 1;
+
+  const show = smooth(.55,.9,explode);
+  const maxY = mobile ? H*.56 : H-12;
+  tags.forEach((el,k)=>{
+    const L=lines[k];
+    if(show<.01 || el.offsetParent===null){ el.style.opacity=0; L.l.style.opacity=0; L.c.style.opacity=0; return; }
+    parts[el.dataset.anchor].anchor.getWorldPosition(tmp); tmp.project(camera);
+    const ax=(tmp.x*.5+.5)*W, ay=(-tmp.y*.5+.5)*H;
+    const sc = mobile ? .45 : 1;
+    const w=el.offsetWidth, h=el.offsetHeight, dx=+el.dataset.dx;
+    let x=ax+dx*sc, y=ay+(+el.dataset.dy)*sc;
+    if(dx<0) x-=w;
+    x=clamp(x,8,W-w-8); y=clamp(y,72,maxY-h);
+    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.opacity=show;
+    const lx = x+w/2 < ax ? x+w : x, ly=y+h/2;
+    L.l.setAttribute('x1',ax); L.l.setAttribute('y1',ay); L.l.setAttribute('x2',lx); L.l.setAttribute('y2',ly);
+    L.c.setAttribute('cx',ax); L.c.setAttribute('cy',ay);
+    L.l.style.opacity=show*.85; L.c.style.opacity=show;
+  });
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
