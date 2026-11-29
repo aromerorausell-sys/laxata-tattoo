@@ -6,6 +6,12 @@
 <title>La Xata Tattoo Studio · Tatuajes en València</title>
 <meta name="description" content="La Xata Tattoo Studio: estudio de tatuajes en València (Quatre Carreres, junto a Russafa). Realismo, color, fine line y anime. Solo con cita previa, todos los días de 16:00 a 22:00.">
 <meta name="theme-color" content="#0c0b0a">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>
+/* ===== DEMO: cambia aquí el nombre y la fecha de caducidad ===== */
+window.DEMO = { autor: "", hasta: "2026-12-13T23:59:59+01:00" };
+if (Date.now() > Date.parse(DEMO.hasta)) document.documentElement.classList.add('expired');
+</script>
 <meta property="og:title" content="La Xata Tattoo Studio · València">
 <meta property="og:description" content="Realismo, color, fine line y anime. Solo con cita previa.">
 <meta property="og:image" content="img/logo-ancho.jpg">
@@ -46,8 +52,20 @@ h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
 .btn.ghost:hover{background:rgba(201,162,74,.14)}
 .btn:active{transform:scale(.97)}
 
+/* ---------- demo ---------- */
+.demo-bar{position:fixed;inset:0 0 auto 0;height:30px;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;
+  background:var(--gold);color:var(--ink);font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.demo-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+@media (max-width:560px){.demo-bar{font-size:9.5px;letter-spacing:.06em}.demo-bar .long{display:none}}
+#expired{display:none}
+.expired body>*:not(#expired){display:none!important}
+.expired #expired{display:grid;min-height:100svh;place-items:center;text-align:center;padding:40px 24px}
+#expired img{width:min(420px,80vw);mix-blend-mode:screen;margin:0 auto 26px}
+#expired h1{font-size:clamp(2.2rem,7vw,3.6rem);margin-bottom:12px}
+#expired p{color:var(--muted);max-width:42ch;margin:0 auto}
+
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px clamp(16px,4vw,48px);
+header{position:fixed;inset:30px 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px clamp(16px,4vw,48px);
   background:linear-gradient(to bottom,rgba(12,11,10,.92),rgba(12,11,10,.55) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;margin-right:auto}
 .brand img{height:50px;width:auto;mix-blend-mode:screen}
@@ -261,6 +279,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 </style>
 </head>
 <body>
+
+<div id="expired" role="alert"><div>
+  <img src="img/logo-ancho.jpg" alt="La Xata Tattoo Studio">
+  <h1 data-i18n="demo.exp.t">Esta demo ha caducado</h1>
+  <p data-i18n="demo.exp.p">Era una propuesta de diseño privada. Si quieres volver a verla, pídesela a quien te la envió.</p>
+</div></div>
+
+<div class="demo-bar" role="note"><span class="dot"></span><span data-i18n="demo.bar">Propuesta de diseño para La Xata</span><span class="long">&nbsp;· <span data-i18n="demo.priv">Demo privada</span> · <span data-i18n="demo.until">válida hasta el</span> <span id="demo-date"></span></span><span id="demo-autor"></span></div>
 
 <header>
   <a class="brand" href="#top" aria-label="La Xata Tattoo Studio"><img src="img/logo-marca.jpg" alt="La Xata Tattoo Studio" width="57" height="50"></a>
@@ -600,6 +626,7 @@ const I18N = {
     "loc.k":"Find us","loc.t":"Quatre Carreres, Valencia.","loc.addr":"Address","loc.hours":"Opening hours · appointments only","loc.maps":"Open in Google Maps",
     "d1":"Monday","d2":"Tuesday","d3":"Wednesday","d4":"Thursday","d5":"Friday","d6":"Saturday","d0":"Sunday",
     "st.open":"Open now · until 10 pm","st.before":"Closed · opens today at 4 pm","st.after":"Closed · opens tomorrow at 4 pm",
+    "demo.bar":"Design proposal for La Xata","demo.priv":"Private demo","demo.until":"valid until","demo.by":"by","demo.exp.t":"This demo has expired","demo.exp.p":"It was a private design proposal. If you'd like to see it again, ask the person who sent it to you.",
     "wa.default":"Hi La Xata! I'd like to book a tattoo appointment.","wa.gift":"Hi La Xata! I'd like a gift voucher.","wa.nails":"Hi La Xata! I'd like to book nail art."
   },
   va: {
@@ -633,10 +660,12 @@ const I18N = {
     "loc.k":"On som","loc.t":"Quatre Carreres, València.","loc.addr":"Adreça","loc.hours":"Horari · només amb cita prèvia","loc.maps":"Obrir a Google Maps",
     "d1":"Dilluns","d2":"Dimarts","d3":"Dimecres","d4":"Dijous","d5":"Divendres","d6":"Dissabte","d0":"Diumenge",
     "st.open":"Obert ara · fins a les 22:00","st.before":"Tancat · obri hui a les 16:00","st.after":"Tancat · obri demà a les 16:00",
+    "demo.bar":"Proposta de disseny per a La Xata","demo.priv":"Demo privada","demo.until":"vàlida fins al","demo.by":"per","demo.exp.t":"Esta demo ha caducat","demo.exp.p":"Era una proposta de disseny privada. Si vols tornar a veure-la, demana-la a qui te la va enviar.",
     "wa.default":"Hola La Xata! Voldria demanar cita per a un tatuatge.","wa.gift":"Hola La Xata! Voldria un val regal.","wa.nails":"Hola La Xata! Voldria reservar ungles de disseny."
   },
   es: {
     "st.open":"Abierto ahora · hasta las 22:00","st.before":"Cerrado · abre hoy a las 16:00","st.after":"Cerrado · abre mañana a las 16:00",
+    "demo.by":"por",
     "wa.default":"¡Hola La Xata! Quería pedir cita para un tatuaje.","wa.gift":"¡Hola La Xata! Quería un cupón regalo.","wa.nails":"¡Hola La Xata! Quería reservar uñas de diseño."
   }
 };
@@ -651,6 +680,8 @@ function setLang(l){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===LANG));
   document.querySelectorAll('.js-wa').forEach(a=>{ a.href='https://wa.me/34637240205?text='+encodeURIComponent(t('wa.'+(a.dataset.msg||'default'))); });
+  const dd=new Date(DEMO.hasta); document.getElementById('demo-date').textContent=dd.toLocaleDateString(LANG==='en'?'en-GB':LANG==='va'?'ca-ES':'es-ES',{day:'numeric',month:'numeric',year:'numeric',timeZone:'Europe/Madrid'});
+  document.getElementById('demo-autor').textContent = DEMO.autor ? ' · '+t('demo.by')+' '+DEMO.autor : '';
   try{ localStorage.setItem('xata-lang', LANG); }catch(e){}
   updateStatus();
 }
@@ -718,7 +749,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduced) document.documentElement.classList.add('reduced');
 
 function hasWebGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
-if (!hasWebGL()) { document.documentElement.classList.add('no-webgl'); }
+if (document.documentElement.classList.contains('expired')) { /* demo caducada */ }
+else if (!hasWebGL()) { document.documentElement.classList.add('no-webgl'); }
 else init();
 
 function init(){
