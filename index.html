@@ -115,7 +115,8 @@ header .btn{padding:9px 16px;font-size:14px}
 .sec{padding:clamp(90px,12vw,170px) clamp(20px,6vw,96px);max-width:1320px;margin:0 auto;position:relative}
 .sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,64px);max-width:760px}
 .sec-head p{color:#cfc5b0;margin:0;max-width:56ch}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);max-width:1320px;margin:0 auto}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);max-width:1320px;margin:0 auto;position:relative}
+.divider::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);background:var(--ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='%23c9a24a' stroke-width='1.4'><g id='p'><path d='M20 18c-3-4-3-10 0-14 3 4 3 10 0 14z'/></g><use href='%23p' transform='rotate(72 20 20)'/><use href='%23p' transform='rotate(144 20 20)'/><use href='%23p' transform='rotate(216 20 20)'/><use href='%23p' transform='rotate(288 20 20)'/></g><circle cx='20' cy='20' r='2.6' fill='%23c9a24a'/></svg>") center/28px no-repeat;padding:0 16px;box-sizing:content-box}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(10px,1.6vw,20px)}
@@ -166,9 +167,9 @@ dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color
 .facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:15px}
 .facts li{display:flex;gap:10px;align-items:baseline}
 .facts li::before{content:"✦";color:var(--gold);font-size:12px}
-.vlc{margin-top:30px;padding:20px 22px;border-left:2px solid var(--gold);background:rgba(201,162,74,.06);font-size:15px;color:#d3c9b4}
+.vlc{margin-top:30px;padding:20px 22px;border-left:2px solid var(--gold);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='%23c9a24a' stroke-opacity='.24' stroke-width='1'><rect x='.5' y='.5' width='55' height='55'/><path d='M28 6c6 8 6 14 0 22-6-8-6-14 0-22zM28 50c6-8 6-14 0-22-6 8-6 14 0 22zM6 28c8-6 14-6 22 0-8 6-14 6-22 0zM50 28c-8-6-14-6-22 0 8 6 14 6 22 0z'/><circle cx='28' cy='28' r='3'/><path d='M0 8a8 8 0 0 0 8-8M48 0a8 8 0 0 0 8 8M56 48a8 8 0 0 0-8 8M8 56a8 8 0 0 0-8-8'/></g></svg>") 0 0/56px,rgba(201,162,74,.06);font-size:15px;color:#d3c9b4}
 .vlc b{font-family:var(--f-title);font-weight:400;font-size:1.5rem;color:var(--gold-2);display:block;margin-bottom:4px}
-@media (max-width:900px){.studio{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+@media (max-width:900px){.studio{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.paper{max-width:320px}}
 
 /* reviews */
 .rev-top{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -226,8 +227,11 @@ dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color
 .info .row{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.loc{grid-template-columns:1fr}.map,.map iframe{min-height:340px}}
 
-footer{border-top:1px solid var(--line);padding:50px clamp(20px,6vw,96px) calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+footer{position:relative;border-top:1px solid var(--line);padding:50px clamp(20px,6vw,96px) calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
 footer img{height:72px;mix-blend-mode:screen}
+.skyline{position:relative;max-width:1320px;margin:40px auto 0;padding:0 clamp(20px,6vw,96px);display:flex;justify-content:center;pointer-events:none}
+.skyline img{width:min(620px,86vw);height:auto;mix-blend-mode:screen;opacity:.28;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.fet{font:500 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 @media (min-width:761px){footer{padding-bottom:50px}}
@@ -316,12 +320,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
     <p data-i18n="work.p">Una muestra reciente de lo que sale del estudio: realismo en blanco y negro, retratos y anime a todo color.</p>
   </div>
   <div class="gallery reveal">
-    <figure><img src="img/realismo-retrato.jpg" alt="Tatuaje realista de un niño abrazando a su perro" loading="lazy"><figcaption data-i18n="cap1">Retrato realista</figcaption></figure>
-    <figure><img src="img/anime-freezer.jpg" alt="Tatuaje de anime a color de Freezer" loading="lazy"><figcaption data-i18n="cap4">Anime a color</figcaption></figure>
-    <figure><img src="img/realismo-conejo.jpg" alt="Tatuaje realista de un conejo con rosas" loading="lazy"><figcaption data-i18n="cap2">Realismo</figcaption></figure>
-    <figure><img src="img/anime-goku.jpg" alt="Tatuaje de Goku niño en la pierna" loading="lazy"><figcaption data-i18n="cap5">Anime</figcaption></figure>
-    <figure><img src="img/realismo-esfinge.jpg" alt="Tatuaje realista de un gato esfinge" loading="lazy"><figcaption data-i18n="cap3">Realismo animal</figcaption></figure>
-    <figure><img src="img/anime-vegeta.jpg" alt="Tatuaje de Vegeta en la pierna" loading="lazy"><figcaption data-i18n="cap6">Anime</figcaption></figure>
+    <figure><img src="img/realismo-retrato.jpg?v=2" alt="Tatuaje realista de un niño abrazando a su perro" loading="lazy"><figcaption data-i18n="cap1">Retrato realista</figcaption></figure>
+    <figure><img src="img/anime-freezer.jpg?v=2" alt="Tatuaje de anime a color de Freezer" loading="lazy"><figcaption data-i18n="cap4">Anime a color</figcaption></figure>
+    <figure><img src="img/realismo-conejo.jpg?v=2" alt="Tatuaje realista de un conejo con rosas" loading="lazy"><figcaption data-i18n="cap2">Realismo</figcaption></figure>
+    <figure><img src="img/anime-goku.jpg?v=2" alt="Tatuaje de Goku niño en la pierna" loading="lazy"><figcaption data-i18n="cap5">Anime</figcaption></figure>
+    <figure><img src="img/realismo-esfinge.jpg?v=2" alt="Tatuaje realista de un gato esfinge" loading="lazy"><figcaption data-i18n="cap3">Realismo animal</figcaption></figure>
+    <figure><img src="img/anime-vegeta.jpg?v=2" alt="Tatuaje de Vegeta en la pierna" loading="lazy"><figcaption data-i18n="cap6">Anime</figcaption></figure>
   </div>
   <div class="gal-foot">
     <span data-i18n="work.note">Fotos de nuestro Instagram. Pulsa para ampliar.</span>
@@ -349,11 +353,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
       <div class="num">04</div><h3 data-i18n="s4.t">Anime y manga</h3><p data-i18n="s4.p">Tus personajes favoritos con fuerza y movimiento: Dragon Ball, shōnen, villanos y mucho más.</p></article>
   </div>
   <div class="feats reveal">
-    <article class="feat"><img src="img/cupon-regalo.jpg" alt="Cupones regalo de La Xata Tattoo Studio" loading="lazy">
+    <article class="feat"><img src="img/cupon-regalo.jpg?v=2" alt="Cupones regalo de La Xata Tattoo Studio" loading="lazy">
       <div><span class="kicker" data-i18n="f1.k">Regala tinta</span><h3 data-i18n="f1.t">Cupón regalo</h3>
       <p data-i18n="f1.p">Una o dos sesiones en La Xata para quien tú quieras. Se pide y se canjea por WhatsApp.</p>
       <a class="btn ghost js-wa" data-msg="gift" href="https://wa.me/34637240205" target="_blank" rel="noopener" data-i18n="f1.btn">Pedir un cupón</a></div></article>
-    <article class="feat"><img src="img/unas-diseno.jpg" alt="Cartel de uñas de diseño de La Xata" loading="lazy">
+    <article class="feat"><img src="img/unas-diseno.jpg?v=2" alt="Cartel de uñas de diseño de La Xata" loading="lazy">
       <div><span class="kicker" data-i18n="f2.k">Xata Family</span><h3 data-i18n="f2.t">Uñas de diseño</h3>
       <p data-i18n="f2.p">Anime, manga, personajes, símbolos o algo dark y cañero, 100% personalizado. No hacemos uñas: hacemos arte en las uñas.</p>
       <a class="btn ghost js-wa" data-msg="nails" href="https://wa.me/34637240205" target="_blank" rel="noopener" data-i18n="f2.btn">Reservar uñas</a></div></article>
@@ -366,7 +370,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 <section class="sec" id="estudio">
   <div class="studio">
     <figure class="paper reveal" style="margin:0">
-      <div class="inv"><img src="img/fallera-retrato.jpg" alt="La fallera tatuadora del logo de La Xata" loading="lazy" width="450" height="630"></div>
+      <div class="inv"><img src="img/fallera-retrato.jpg?v=2" alt="Fallera con mantón y rodetes sosteniendo una máquina de tatuar" loading="lazy" width="779" height="1299"></div>
       <figcaption><span>La Xata · Fet a València</span><span>46006</span></figcaption>
     </figure>
     <div class="studio-txt reveal">
@@ -498,6 +502,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 </section>
 </main>
 
+<div class="skyline" aria-hidden="true"><img src="img/skyline.jpg" alt="" loading="lazy" width="650" height="185"></div>
 <footer>
   <img src="img/logo-marca.jpg" alt="La Xata Tattoo Studio">
   <nav>
@@ -506,7 +511,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
     <a class="js-wa" href="https://wa.me/34637240205" target="_blank" rel="noopener">WhatsApp</a>
     <a href="tel:+34614528067">614 52 80 67</a>
   </nav>
-  <span>© 2026 La Xata Tattoo Studio · València</span>
+  <span><span class="fet">Fet a València · amb tinta i pólvora</span><br>© 2026 La Xata Tattoo Studio</span>
 </footer>
 
 <div class="mbar" id="mbar">
@@ -841,6 +846,53 @@ function drawState(d){
   return {tip,lift};
 }
 
+// ---------- fuegos artificiales: small palmeras now and then ----------
+const FW_K=5, FW_P = innerWidth<760 ? 46 : 80, FW_N=FW_K*FW_P;
+const fwPos=new Float32Array(FW_N*3), fwCol=new Float32Array(FW_N*3), fwVel=new Float32Array(FW_N*3), fwBase=new Float32Array(FW_N*3);
+const fwT0=new Float32Array(FW_K).fill(-1e9);
+const fwGeo=new THREE.BufferGeometry(); fwGeo.setAttribute('position',new THREE.BufferAttribute(fwPos,3)); fwGeo.setAttribute('color',new THREE.BufferAttribute(fwCol,3));
+function sparkTexture(){
+  const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d');
+  const gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.3,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+}
+const fwMat=new THREE.PointsMaterial({ size:.42, map:sparkTexture(), vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true });
+const fireworks=new THREE.Points(fwGeo,fwMat); fireworks.frustumCulled=false; scene.add(fireworks);
+const FW_COLORS=[[1,.78,.36],[1,.42,.22],[1,.95,.86],[1,.62,.2]];
+let fwNext=0, fwSlot=0;
+const _f=new THREE.Vector3(), _r=new THREE.Vector3(), _u=new THREE.Vector3();
+function spawnFirework(now){
+  const k=fwSlot; fwSlot=(fwSlot+1)%FW_K; fwT0[k]=now;
+  camera.getWorldDirection(_f); _r.crossVectors(_f,camera.up).normalize(); _u.crossVectors(_r,_f).normalize();
+  const side = Math.random()<.5 ? -1 : 1;
+  const o = camera.position.clone().addScaledVector(_f, 26+Math.random()*8).addScaledVector(_r, side*(5+Math.random()*7)).addScaledVector(_u, 3+Math.random()*5);
+  const col = FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)];
+  const sp = 2.6+Math.random()*1.4;
+  for(let j=0;j<FW_P;j++){
+    const i=(k*FW_P+j)*3;
+    const z=Math.random()*2-1, a=Math.random()*Math.PI*2, r=Math.sqrt(1-z*z), v=sp*(.75+Math.random()*.25);
+    fwPos[i]=o.x; fwPos[i+1]=o.y; fwPos[i+2]=o.z;
+    fwVel[i]=Math.cos(a)*r*v; fwVel[i+1]=z*v+.6; fwVel[i+2]=Math.sin(a)*r*v;
+    const m=.8+Math.random()*.2; fwBase[i]=col[0]*m; fwBase[i+1]=col[1]*m; fwBase[i+2]=col[2]*m;
+  }
+}
+function updateFireworks(dt,now,active){
+  if(reduced) return;
+  if(active && now>fwNext){ spawnFirework(now); fwNext=now+1600+Math.random()*2600; }
+  for(let k=0;k<FW_K;k++){
+    const t=(now-fwT0[k])/1000;
+    for(let j=0;j<FW_P;j++){
+      const i=(k*FW_P+j)*3;
+      if(t<0||t>2.2){ fwCol[i]=fwCol[i+1]=fwCol[i+2]=0; continue; }
+      fwVel[i+1]-=2.4*dt; const drag=1-1.1*dt; fwVel[i]*=drag; fwVel[i+1]*=drag; fwVel[i+2]*=drag;
+      fwPos[i]+=fwVel[i]*dt; fwPos[i+1]+=fwVel[i+1]*dt; fwPos[i+2]+=fwVel[i+2]*dt;
+      const fade=(t<.08? t/.08 : Math.pow(1-(t-.08)/2.12,1.7)) * (.65+.35*Math.random());
+      fwCol[i]=fwBase[i]*fade; fwCol[i+1]=fwBase[i+1]*fade; fwCol[i+2]=fwBase[i+2]*fade;
+    }
+  }
+  fwGeo.attributes.position.needsUpdate=true; fwGeo.attributes.color.needsUpdate=true;
+}
+
 // ---------- pavesas: embers rising like the cremà ----------
 function emberTexture(){
   const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d');
@@ -897,8 +949,10 @@ let p=progress(), last=performance.now();
 const tmp=new THREE.Vector3();
 function orbit(angle, radius, height){ return new THREE.Vector3(Math.sin(angle)*radius, height, Math.cos(angle)*radius).add(machineCenter); }
 
+let lastChap=-1;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(intro.getBoundingClientRect().bottom<0){ requestAnimationFrame(frame); return; } // off screen: skip rendering
   const pT=progress();
   p = reduced ? pT : lerp(p, pT, 1-Math.pow(.0009, dt));
   const c=p*4, i=Math.min(3,Math.floor(c)), f=c-i;
@@ -943,6 +997,8 @@ function frame(now){
     machine.position.set(ds.tip.x - tip0.x + away*4, .6 + lift, ds.tip.z - tip0.z - away*2);
   } else { machine.position.set(0,.6,0); strokes.forEach(st=>st.geo.setDrawRange(0,0)); }
   updateEmbers(dt,now);
+  if(i!==lastChap){ if(lastChap>=0 && !reduced) spawnFirework(now); lastChap=i; }
+  updateFireworks(dt,now, !(i===3 && f>.2)); // no bursts once the camera looks down at the skin
   eMat.opacity = .35 + .35*smooth(.1,.9,p);
   const buzz = (!reduced && i===3 && draw>0 && draw<1 && ds.lift<.05) ? Math.sin(now*.09)*.025 : 0;
   parts.needle.g.position.y = parts.needle.base.y + buzz;
