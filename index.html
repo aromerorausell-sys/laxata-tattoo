@@ -156,7 +156,8 @@ dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color
 .paper{position:relative;width:100%;max-width:430px;justify-self:center;background:var(--paper);border-radius:4px;padding:clamp(18px,3vw,34px);transform:rotate(-1.2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 .paper::before,.paper::after{content:"";position:absolute;width:90px;height:26px;background:rgba(201,162,74,.55);top:-12px}
 .paper::before{left:24px;transform:rotate(-6deg)} .paper::after{right:24px;transform:rotate(5deg)}
-.paper .inv{background:#0c0b0a;border-radius:2px}
+.paper .inv{background:#0c0b0a;border-radius:2px;overflow:hidden}
+.paper .inv img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
 .paper figcaption{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#5a4f3c;margin-top:12px;display:flex;justify-content:space-between}
 .studio-txt p{color:#d3c9b4;margin:0 0 16px}
 .studio-txt h2{margin:16px 0 24px}
@@ -177,15 +178,27 @@ dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color
 .score strong{font-family:var(--f-title);font-weight:400;font-size:clamp(4rem,9vw,6.5rem);line-height:.8;color:var(--gold)}
 .score .stars{color:var(--gold);font-size:20px;letter-spacing:3px}
 .score small{display:block;color:var(--muted);font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
-.quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.quote{margin:0;padding:26px 22px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;gap:18px;background:var(--ink-2)}
-.quote:nth-child(1){grid-column:span 2}
+.quotes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;outline:none;padding:2px}
+.quotes::-webkit-scrollbar{display:none}
+.quotes.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.quote{margin:0;padding:26px 22px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;gap:18px;background:var(--ink-2);flex:0 0 clamp(270px,calc((100% - 32px)/3),440px);scroll-snap-align:start;min-height:250px}
+.quote.more{justify-content:center;gap:10px;text-decoration:none;border-style:dashed;background:transparent;color:var(--paper)}
+.quote.more .big{font-family:var(--f-title);font-size:4.2rem;line-height:.9;color:var(--gold)}
+.quote.more .btn{align-self:flex-start;margin-top:10px}
+.rev-nav{display:flex;align-items:center;gap:14px;margin-top:24px}
+.arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--paper);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:background .25s,opacity .25s}
+.arr:hover:not(:disabled){background:rgba(201,162,74,.14)}
+.arr:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px;margin:0 6px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(201,162,74,.35);padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:var(--gold)}
+.rev-nav .note{margin-left:auto;color:var(--muted);font-size:14px}
 .quote blockquote{margin:0;font-size:16px;color:#e2d8c3}
 .quote blockquote::before{content:"“";font-family:var(--f-title);color:var(--gold);font-size:3rem;line-height:.4;display:block;margin:12px 0 4px}
 .quote figcaption{margin-top:auto;font:500 12px var(--f-mono);letter-spacing:.08em;color:var(--muted)}
 .quote figcaption b{color:var(--gold);letter-spacing:2px;margin-right:6px}
-@media (max-width:1000px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.quotes{grid-template-columns:1fr}.quote:nth-child(1){grid-column:auto}}
+@media (max-width:1000px){.quote{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:640px){.quote{flex-basis:86%}.rev-nav .note{display:none}}
 
 /* aftercare */
 .care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -230,7 +243,7 @@ dialog.lb button{position:fixed;top:16px;right:16px;background:var(--gold);color
 footer{position:relative;border-top:1px solid var(--line);padding:50px clamp(20px,6vw,96px) calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
 footer img{height:72px;mix-blend-mode:screen}
 .skyline{position:relative;max-width:1320px;margin:40px auto 0;padding:0 clamp(20px,6vw,96px);display:flex;justify-content:center;pointer-events:none}
-.skyline img{width:min(620px,86vw);height:auto;mix-blend-mode:screen;opacity:.28;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.vlc-sky{width:min(760px,92vw);height:auto;color:var(--gold);opacity:.22;-webkit-mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.25));mask-image:linear-gradient(to bottom,#000 70%,rgba(0,0,0,.25))}
 .fet{font:500 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
@@ -404,14 +417,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
     </div>
     <div class="score"><strong>4,8</strong><div><div class="stars">★★★★★</div><small data-i18n="rev.n">37 reseñas en Google</small></div></div>
   </div>
-  <div class="quotes reveal">
+  <div class="reveal">
+  <div class="quotes" id="quotes" tabindex="0" role="region" aria-label="Reseñas">
     <figure class="quote"><blockquote>Hoy era la primera vez que venía a este estudio y sin duda se convirtió en mi referencia. 100% profesional, muy atento y con enorme talento. Me sentí como en casa, son una gran familia.</blockquote><figcaption><b>★★★★★</b>Ana Cuesta · Google</figcaption></figure>
     <figure class="quote"><blockquote>Estoy encantadísima con mi pieza de realismo en el muslo. Es un auténtico artista, cuida cada detalle.</blockquote><figcaption><b>★★★★★</b>azahara gomez · Google</figcaption></figure>
     <figure class="quote"><blockquote>Muy buenos tatuadores, unos diseños impresionantes y muy buen ambiente. 100/10</blockquote><figcaption><b>★★★★★</b>Google</figcaption></figure>
     <figure class="quote"><blockquote>Profesionalidad, talento y calidad humana.</blockquote><figcaption><b>★★★★★</b>Google</figcaption></figure>
+    <a class="quote more" href="https://www.google.com/maps/search/?api=1&query=La%20Xata%20TattooStudio%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2039%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener"><span class="big">4,8 ★</span><span data-i18n="rev.n">37 reseñas en Google</span><span class="btn ghost" data-i18n="rev.more">Ver todas en Google</span></a>
   </div>
-  <div class="gal-foot"><span data-i18n="rev.note">Reseñas reales de Google, en su idioma original.</span>
-    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=La%20Xata%20TattooStudio%2C%20Carrer%20de%20Pere%20Aleixandre%2C%2039%2C%2046006%20Val%C3%A8ncia" target="_blank" rel="noopener" data-i18n="rev.more">Ver todas en Google</a></div>
+  <div class="rev-nav">
+    <button class="arr" data-dir="-1" aria-label="Anterior">←</button><div class="dots" id="dots"></div><button class="arr" data-dir="1" aria-label="Siguiente">→</button>
+    <span class="note" data-i18n="rev.note">Reseñas reales de Google, en su idioma original.</span>
+  </div>
+  </div>
+
 </section>
 
 <div class="divider"></div>
@@ -502,7 +521,35 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 </section>
 </main>
 
-<div class="skyline" aria-hidden="true"><img src="img/skyline.jpg" alt="" loading="lazy" width="650" height="185"></div>
+<div class="skyline" aria-hidden="true"><svg class="vlc-sky" viewBox="0 0 1200 200" aria-hidden="true" fill="currentColor">
+  <!-- Torres de Serranos -->
+  <path d="M70 190V92h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v98zM150 190v-70h40v70h-10v-30a10 10 0 0 0-20 0v30zM198 190V92h8v-8h8v8h8v-8h8v8h8v-8h8v8h8v98z"/>
+  <path d="M88 120h10v14H88zM110 120h10v14h-10zM216 120h10v14h-10zM238 120h10v14h-10z" fill="#0c0b0a"/>
+  <!-- casas -->
+  <path d="M262 190v-34h30v-8h26v42zM330 190v-26h44v26z"/>
+  <!-- Mercat Central -->
+  <path d="M380 190v-40h110v40zM400 150a35 35 0 0 1 70 0zM433 115h4v-14h-4z"/>
+  <!-- Micalet -->
+  <path d="M520 190V70h46v120zM524 70V42h38v28zM530 42V26h26v16zM536 26l7-18 7 18zM541 10h4V2h-4z"/>
+  <path d="M530 50h8v14h-8zM548 50h8v14h-8zM531 90h7v16h-7zM548 90h7v16h-7zM531 128h7v16h-7zM548 128h7v16h-7z" fill="#0c0b0a"/>
+  <!-- Catedral y cimborrio -->
+  <path d="M566 190v-50h110v50zM592 140v-26h58v26zM600 114a21 21 0 0 1 42 0zM619 93h4v-12h-4z"/>
+  <path d="M600 122h6v12h-6zM618 122h6v12h-6zM636 122h6v12h-6z" fill="#0c0b0a"/>
+  <!-- Santa Caterina -->
+  <path d="M708 190V92h28v98zM704 92l18-16 18 16zM720 76h4V52h-4z"/>
+  <path d="M716 104h12v14h-12z" fill="#0c0b0a"/>
+  <!-- casas -->
+  <path d="M740 190v-30h52v30zM796 190v-42h36v42z"/>
+  <!-- Basílica dels Desemparats -->
+  <path d="M836 190v-46h104v46zM850 144a38 38 0 0 1 76 0zM884 106h8V92h-8zM886 92l2-10 2 10z"/>
+  <!-- casas -->
+  <path d="M944 190v-24h40v24z"/>
+  <!-- Hemisfèric -->
+  <path d="M990 190c40-62 150-62 190 0h-14c-36-46-126-46-162 0z"/>
+  <path d="M1052 190a33 26 0 0 1 66 0z"/>
+  <!-- suelo -->
+  <path d="M0 188h1200v2H0z"/>
+</svg></div>
 <footer>
   <img src="img/logo-marca.jpg" alt="La Xata Tattoo Studio">
   <nav>
@@ -635,6 +682,26 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const mbar=document.getElementById('mbar'); const vis=new Set();
 const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)); mbar.classList.toggle('hide', vis.size>0); },{threshold:.15});
 ['cita','ubicacion'].forEach(id=>io2.observe(document.getElementById(id)));
+
+// Reviews carousel: arrows, dots, mouse drag, keyboard
+(()=>{
+  const q=document.getElementById('quotes'); if(!q) return;
+  const cards=[...q.children], dots=document.getElementById('dots'), arrs=document.querySelectorAll('.rev-nav .arr');
+  const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+  const go=i=>q.scrollTo({left:cards[Math.max(0,Math.min(cards.length-1,i))].offsetLeft-cards[0].offsetLeft});
+  cards.forEach((c,i)=>{ const b=document.createElement('button'); b.setAttribute('aria-label',String(i+1)); b.onclick=()=>go(i); dots.append(b); });
+  const update=()=>{ const i=Math.round(q.scrollLeft/step()), max=q.scrollWidth-q.clientWidth-2;
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===Math.min(i,cards.length-1)));
+    arrs[0].disabled=q.scrollLeft<2; arrs[1].disabled=q.scrollLeft>=max; };
+  arrs.forEach(a=>a.onclick=()=>q.scrollBy({left:+a.dataset.dir*step()}));
+  q.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true}); addEventListener('resize',update); update();
+  q.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){q.scrollBy({left:step()});e.preventDefault();} if(e.key==='ArrowLeft'){q.scrollBy({left:-step()});e.preventDefault();} });
+  let down=null, moved=false;
+  q.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down={x:e.clientX,l:q.scrollLeft}; moved=false; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-down.x; if(Math.abs(dx)>4){ moved=true; q.classList.add('drag'); } if(moved) q.scrollLeft=down.l-dx; });
+  addEventListener('pointerup',()=>{ if(!down) return; down=null; if(moved){ q.classList.remove('drag'); go(Math.round(q.scrollLeft/step())); } });
+  q.addEventListener('click',e=>{ if(moved){ e.preventDefault(); moved=false; } },true);
+})();
 
 // Lightbox
 const lb=document.getElementById('lb');
