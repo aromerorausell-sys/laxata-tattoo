@@ -40,6 +40,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 img{max-width:100%;display:block}
 a{color:inherit}
+/* custom cursor: a small coil machine, drawing with the needle tip (mouse only) */
+@media (hover:hover) and (pointer:fine){
+  html{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2034%2034%27%3E%3Cg%20transform%3D%27translate%28-9%20-2%29%20rotate%2840%2012%2033%29%27%20fill%3D%27%23efe6d2%27%20stroke%3D%27%230c0b0a%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M13%206H24L27%209V17H22V11H14Z%27/%3E%3Crect%20x%3D%2714.6%27%20y%3D%2711%27%20width%3D%273.4%27%20height%3D%275.2%27%20rx%3D%27.8%27/%3E%3Crect%20x%3D%2718.4%27%20y%3D%2711%27%20width%3D%273.2%27%20height%3D%275.2%27%20rx%3D%27.8%27/%3E%3Crect%20x%3D%2711%27%20y%3D%275%27%20width%3D%272%27%20height%3D%277.5%27/%3E%3Crect%20x%3D%279.4%27%20y%3D%2712%27%20width%3D%275.2%27%20height%3D%278%27%20rx%3D%271.6%27/%3E%3Cpath%20d%3D%27M10%2020H14L13%2026H11Z%27/%3E%3Cpath%20d%3D%27M11.3%2026L12%2032.6L12.7%2026Z%27/%3E%3Ccircle%20cx%3D%2724.5%27%20cy%3D%278.6%27%20r%3D%271.2%27%20fill%3D%27%230c0b0a%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E") 3 31, auto}
+  a,button,[role=button],.lang button,summary,label{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2034%2034%27%3E%3Cg%20transform%3D%27translate%28-9%20-2%29%20rotate%2840%2012%2033%29%27%20fill%3D%27%23e6c97f%27%20stroke%3D%27%230c0b0a%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M13%206H24L27%209V17H22V11H14Z%27/%3E%3Crect%20x%3D%2714.6%27%20y%3D%2711%27%20width%3D%273.4%27%20height%3D%275.2%27%20rx%3D%27.8%27/%3E%3Crect%20x%3D%2718.4%27%20y%3D%2711%27%20width%3D%273.2%27%20height%3D%275.2%27%20rx%3D%27.8%27/%3E%3Crect%20x%3D%2711%27%20y%3D%275%27%20width%3D%272%27%20height%3D%277.5%27/%3E%3Crect%20x%3D%279.4%27%20y%3D%2712%27%20width%3D%275.2%27%20height%3D%278%27%20rx%3D%271.6%27/%3E%3Cpath%20d%3D%27M10%2020H14L13%2026H11Z%27/%3E%3Cpath%20d%3D%27M11.3%2026L12%2032.6L12.7%2026Z%27/%3E%3Ccircle%20cx%3D%2724.5%27%20cy%3D%278.6%27%20r%3D%271.2%27%20fill%3D%27%230c0b0a%27%20stroke%3D%27none%27/%3E%3C/g%3E%3C/svg%3E") 3 31, pointer}
+  input,textarea{cursor:text}
+}
 .kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{font-family:var(--f-title);font-weight:400;line-height:.98;margin:0;letter-spacing:.01em}
 h2{font-size:clamp(2.4rem,6.2vw,5rem)}
@@ -266,6 +272,19 @@ dialog.viewer::backdrop{background:rgba(6,5,4,.96)}
 .warn{grid-column:1/-1;font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:16px 20px;margin:0}
 @media (max-width:860px){.care{grid-template-columns:1fr}}
 
+/* rotating seal: the fallera with CONTÁCTANOS around her */
+#cita{position:relative}
+.seal{position:absolute;right:clamp(20px,6vw,96px);top:clamp(70px,9vw,130px);width:clamp(160px,15vw,214px);aspect-ratio:1;display:block;text-decoration:none;color:var(--paper);border-radius:50%}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seal-ring{transform-origin:100px 100px;animation:seal-spin 22s linear infinite}
+.seal text{font:600 13.5px var(--f-mono);letter-spacing:.32em;fill:currentColor;opacity:.78}
+.seal img{position:absolute;left:21%;top:21%;width:58%;height:58%;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.seal:hover .seal-ring,.seal:focus-visible .seal-ring{animation-duration:7s}
+.seal:hover img,.seal:focus-visible img{transform:scale(1.06);border-color:var(--gold)}
+.seal:hover text{fill:var(--gold-2)}
+@keyframes seal-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.seal-ring{animation:none}}
+@media (max-width:1100px){.seal{position:relative;right:auto;top:auto;margin:0 auto 34px;width:180px}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);opacity:.6}
@@ -547,6 +566,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
     <h2 data-i18n="ap.t">De la idea a la piel.</h2>
     <p data-i18n="ap.p">No trabajamos sin reserva. Así es como funciona:</p>
   </div>
+  <a class="seal js-wa reveal" href="https://wa.me/34637240205" target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp">
+    <img src="img/fallera-cara.jpg" alt="" width="480" height="480" loading="lazy">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="seal-c" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+      <g class="seal-ring"><text><textPath href="#seal-c" textLength="520" lengthAdjust="spacing" data-i18n="seal.t">CONTÁCTANOS · CONTÁCTANOS · CONTÁCTANOS ·</textPath></text></g></svg>
+  </a>
   <div class="steps reveal">
     <div class="step"><div class="dot">1</div><h3 data-i18n="st1.t">Escríbenos</h3><p data-i18n="st1.p">Por WhatsApp o Instagram: cuéntanos tu idea, la zona y el tamaño. Si tienes referencias, mándalas.</p></div>
     <div class="step"><div class="dot">2</div><h3 data-i18n="st2.t">Diseñamos</h3><p data-i18n="st2.p">Preparamos tu diseño y buscamos una fecha que te venga bien.</p></div>
@@ -668,7 +692,7 @@ const I18N = {
     "care.warn":"If you notice any complication, see your doctor. Tattoo aftercare is the client's direct responsibility.",
     "ap.k":"Book","ap.t":"From idea to skin.","ap.p":"We don't work without a booking. This is how it works:",
     "st1.t":"Message us","st1.p":"On WhatsApp or Instagram: tell us your idea, the placement and size. Send references if you have them.","st2.t":"We design","st2.p":"We prepare your design and find a date that suits you.","st3.t":"We tattoo","st3.p":"You come to the studio and we take our time, taking care of every detail.","st4.t":"You look after it","st4.p":"We explain the aftercare so it heals perfectly and lasts a lifetime.",
-    "ap.call":"Call",
+    "ap.call":"Call","seal.t":"CONTACT US · CONTACT US · CONTACT US · CONTACT US ·",
     "loc.k":"Find us","loc.t":"Quatre Carreres, Valencia.","loc.addr":"Address","loc.hours":"Opening hours · appointments only","loc.maps":"Open in Google Maps",
     "d1":"Monday","d2":"Tuesday","d3":"Wednesday","d4":"Thursday","d5":"Friday","d6":"Saturday","d0":"Sunday",
     "st.open":"Open now · until 10 pm","st.before":"Closed · opens today at 4 pm","st.after":"Closed · opens tomorrow at 4 pm",
@@ -702,7 +726,7 @@ const I18N = {
     "care.warn":"Si notes qualsevol complicació, consulta el teu metge. La cura del tatuatge és responsabilitat directa del client.",
     "ap.k":"Demana cita","ap.t":"De la idea a la pell.","ap.p":"No treballem sense reserva. Així és com funciona:",
     "st1.t":"Escriu-nos","st1.p":"Per WhatsApp o Instagram: conta'ns la teua idea, la zona i la mida. Si tens referències, envia-les.","st2.t":"Dissenyem","st2.p":"Preparem el teu disseny i busquem una data que et vaja bé.","st3.t":"Tatuem","st3.p":"Vens a l'estudi i fem la sessió amb calma, cuidant cada detall.","st4.t":"El cuides","st4.p":"T'expliquem les cures perquè cicatritze perfecte i dure tota la vida.",
-    "ap.call":"Telefonar",
+    "ap.call":"Telefonar","seal.t":"CONTACTA'NS · CONTACTA'NS · CONTACTA'NS ·",
     "loc.k":"On som","loc.t":"Quatre Carreres, València.","loc.addr":"Adreça","loc.hours":"Horari · només amb cita prèvia","loc.maps":"Obrir a Google Maps",
     "d1":"Dilluns","d2":"Dimarts","d3":"Dimecres","d4":"Dijous","d5":"Divendres","d6":"Dissabte","d0":"Diumenge",
     "st.open":"Obert ara · fins a les 22:00","st.before":"Tancat · obri hui a les 16:00","st.after":"Tancat · obri demà a les 16:00",
