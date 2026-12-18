@@ -18,7 +18,7 @@ if (Date.now() > Date.parse(DEMO.hasta)) document.documentElement.classList.add(
 <link rel="icon" href="img/logo-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Grenze:wght@700&family=Cinzel:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -30,20 +30,21 @@ if (Date.now() > Date.parse(DEMO.hasta)) document.documentElement.classList.add(
   --ink:#0c0b0a; --ink-2:#15130f; --paper:#efe6d2; --paper-2:#e4d7bb;
   --gold:#c9a24a; --gold-2:#e6c97f; --blood:#a8302b; --muted:#a69c88;
   --line:rgba(201,162,74,.28);
-  --f-title:"UnifrakturMaguntia",serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"Cinzel",Georgia,serif; --f-num:"Manrope",system-ui,sans-serif;
+  --f-title:"Grenze Gotisch",serif; --f-body:"Fraunces",Georgia,serif; --f-mono:"Cinzel",Georgia,serif; --f-num:"Fraunces",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;font-optical-sizing:auto;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 img{max-width:100%;display:block}
 a{color:inherit}
 .kicker{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:var(--f-title);font-weight:400;line-height:.98;margin:0;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--f-title);font-weight:600;line-height:.98;margin:0;letter-spacing:.01em}
 h2{font-size:clamp(2.4rem,6.2vw,5rem)}
 h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--gold);transition:background .25s,color .25s,transform .25s}
 .btn svg{width:18px;height:18px;flex:none}
 .btn.solid{background:var(--gold);color:var(--ink)}
@@ -86,7 +87,8 @@ header .btn{padding:9px 16px;font-size:14px}
   background:radial-gradient(ellipse 70% 60% at 50% 45%,#221d15 0%,var(--ink) 70%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bigword{position:absolute;left:0;right:0;top:clamp(84px,13vh,150px);display:flex;flex-direction:column;align-items:center;gap:.6vw;pointer-events:none;text-align:center;will-change:transform,opacity}
-.bigword span{font-family:var(--f-title);font-size:clamp(5.5rem,22vw,23rem);line-height:.78;color:var(--paper);letter-spacing:-.01em}
+.bigword span{font-family:var(--f-title);font-weight:700;font-size:clamp(5.5rem,22vw,23rem);line-height:.78;color:var(--paper);letter-spacing:-.01em}
+.bigword .xx{font-family:"Grenze",serif;font-weight:700;font-size:1.14em;line-height:0}
 .bigword small{font:600 clamp(10px,1vw,14px) var(--f-mono);letter-spacing:.6em;text-transform:uppercase;color:var(--paper);opacity:.85;padding-left:.6em}
 .chap[data-chap="0"]{top:auto;bottom:clamp(36px,7vh,80px);transform:none;width:min(420px,34vw)}
 .chap[data-chap="0"] h1{font-size:clamp(2rem,3.2vw,3.2rem);margin:10px 0 12px}
@@ -147,7 +149,7 @@ header .btn{padding:9px 16px;font-size:14px}
 /* manifesto: letters light up with scroll */
 .manifesto{position:relative;height:190vh}
 .mf-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px clamp(20px,6vw,96px) 60px}
-.mf-text{position:relative;z-index:2;margin:0;max-width:18ch;font-family:var(--f-title);font-weight:400;font-size:clamp(2.2rem,min(5vw,8.4vh),5.2rem);line-height:1.04;letter-spacing:.005em;color:#3b352c}
+.mf-text{position:relative;z-index:2;margin:0;max-width:18ch;font-family:var(--f-title);font-weight:600;outline:none;cursor:default;font-size:clamp(2.2rem,min(5vw,8.4vh),5.2rem);line-height:1.04;letter-spacing:.005em;color:#3b352c}
 .mf-text .w{display:inline-block;white-space:nowrap}
 .mf-text .c{transition:color .35s ease}
 .mf-text .c.on{color:var(--paper)}
@@ -157,15 +159,18 @@ header .btn{padding:9px 16px;font-size:14px}
 .mf-sign{position:absolute;right:clamp(20px,6vw,96px);bottom:34px;z-index:2;font:500 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:760px){.manifesto{height:170vh}.mf-text{font-size:clamp(2.1rem,min(10.4vw,6.2vh),3.2rem);max-width:none}.mf-art{width:92vw;right:-18vw;opacity:.22}.mf-sign{left:20px;right:auto;bottom:96px}}
 .reduced .manifesto{height:auto}.reduced .mf-stage{position:relative;height:auto;min-height:100svh}
-/* ticker band */
-.ticker-wrap{overflow:hidden;padding:clamp(28px,4vw,56px) 0}
-.ticker{transform:rotate(-2deg);margin:0 -4vw;background:var(--paper);color:var(--ink);border-block:1px solid var(--gold);overflow:hidden}
-.ticker-track{display:flex;width:max-content;animation:ticker 38s linear infinite}
-.ticker-group{display:flex;align-items:center;gap:clamp(18px,2.2vw,34px);padding:clamp(10px,1.2vw,16px) clamp(9px,1.1vw,17px);font-family:var(--f-title);font-size:clamp(2rem,4.2vw,3.8rem);line-height:1;white-space:nowrap}
-.tk-ico{height:1.4em;width:1.4em;flex:none;margin:-.15em 0}
-.ticker:hover .ticker-track{animation-play-state:paused}
-@keyframes ticker{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+/* crossing ribbons: two endless bands of studio info, at opposite angles and directions */
+.ribbons{position:relative;height:clamp(250px,32vw,420px);overflow:hidden;contain:paint}
+.rb{position:absolute;left:-12%;width:124%;overflow:hidden;white-space:nowrap;font-family:var(--f-title);font-weight:600;font-size:clamp(1.3rem,3.2vw,3.1rem);line-height:1.2;padding:clamp(8px,1.1vw,16px) 0}
+.rb-a{top:22%;transform:rotate(-5deg);background:var(--paper);color:var(--ink);border-block:1px solid var(--gold);z-index:2}
+.rb-b{top:56%;transform:rotate(4deg);background:var(--ink-2);color:var(--paper);border-block:1px solid var(--gold);z-index:1}
+.rb-track{display:inline-flex;will-change:transform}
+.rb-track span{padding-right:.7em}
+.rb-ctrl{position:absolute;right:clamp(16px,4vw,48px);bottom:10px;z-index:3;display:flex;gap:8px}
+.rb-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(12,11,10,.75);color:var(--paper);font:600 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.rb-btn:hover{border-color:var(--gold)}
+.rb-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rb-ctrl{display:none}}
 /* gallery: diagonal mosaic */
 .works-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:clamp(30px,4vw,48px)}
 .works-head .sec-head{margin:0}
@@ -187,6 +192,21 @@ header .btn{padding:9px 16px;font-size:14px}
   font:600 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);white-space:nowrap;pointer-events:none}
 @media (hover:none),(max-width:760px){.mosaic{cursor:pointer}.m-cursor{display:none}.m-hint{display:block}}
 @media (max-width:760px){.mosaic{height:64vh}.m-rot{--m-tile:52vw;--m-gap:10px}.m-hint{top:18px;bottom:auto}}
+/* room collection: tight thumbnail matrix -> wide two-row arrangement, driven by scroll inside the dialog */
+dialog.room{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--paper)}
+dialog.room::backdrop{background:var(--ink)}
+.room-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.room-track{position:relative;height:220svh}
+.room-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.rt{position:absolute;left:0;top:0;padding:0;border:0;background:#111;transform-origin:0 0;will-change:transform;pointer-events:none;cursor:zoom-in}
+.room-stage.settled .rt{pointer-events:auto}
+.rt-in{position:absolute;inset:0;overflow:hidden}
+.rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;filter:grayscale(.25) contrast(1.05);transition:filter .4s}
+.rt:hover img{filter:none}
+.rt:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.room-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;font:600 11px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);transition:opacity .4s;pointer-events:none}
+.room-close{top:16px;right:16px;z-index:4}
+.reduced .room-track{height:100svh}
 /* gallery viewer */
 dialog.viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,5,4,.96);color:var(--paper)}
 dialog.viewer::backdrop{background:rgba(6,5,4,.96)}
@@ -373,7 +393,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
 <!-- ================= INTRO 3D ================= -->
 <section id="intro" aria-label="Presentación">
   <div class="stage">
-    <div class="bigword" id="bigword" aria-hidden="true"><small>Tattoo Studio · València</small><span>La Xata</span></div>
+    <div class="bigword" id="bigword" aria-hidden="true"><small>Tattoo Studio · València</small><span aria-label="La Xata">La <b class="xx">X</b>ata</span></div>
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="fallback"><img src="img/logo-ancho.jpg" alt="La Xata Tattoo Studio"></div>
     <svg id="leaders" aria-hidden="true"></svg>
@@ -427,9 +447,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
   </div>
 </section>
 
-<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="ticker-track">
-  <div class="ticker-group"><span>La Xata</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Tattoo Studio</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>València</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Fet a mà</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>La Xata</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Tattoo Studio</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>València</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Fet a mà</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg></div><div class="ticker-group"><span>La Xata</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Tattoo Studio</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>València</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Fet a mà</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>La Xata</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Tattoo Studio</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>València</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg><span>Fet a mà</span><svg class='tk-ico' viewBox='0 0 34 34' aria-hidden='true'><g transform='translate(-9 -2) rotate(40 12 33)' fill='currentColor' stroke='var(--paper)' stroke-width='.9' stroke-linejoin='round'><path d='M13 6H24L27 9V17H22V11H14Z'/><rect x='14.6' y='11' width='3.4' height='5.2' rx='.8'/><rect x='18.4' y='11' width='3.2' height='5.2' rx='.8'/><rect x='11' y='5' width='2' height='7.5'/><rect x='9.4' y='12' width='5.2' height='8' rx='1.6'/><path d='M10 20H14L13 26H11Z'/><path d='M11.3 26L12 32.6L12.7 26Z'/></g></svg></div>
-</div></div></div>
+<section class="ribbons" id="ribbons" aria-labelledby="rb-label">
+  <p class="sr-only" id="rb-label"><span data-i18n="rb.a">Solo con cita previa ✦ WhatsApp 637 24 02 05 ✦ Todos los días de 16:00 a 22:00 ✦</span> <span data-i18n="rb.b">Carrer de Pere Aleixandre, 39 · València · 4,8 ★ en Google · Realismo · Color · Fine line ·</span></p>
+  <div class="rb rb-a"><div class="rb-track" data-key="rb.a" aria-hidden="true"></div></div>
+  <div class="rb rb-b"><div class="rb-track" data-key="rb.b" aria-hidden="true"></div></div>
+  <div class="rb-ctrl"><button type="button" class="rb-btn" id="rb-toggle" aria-pressed="false" data-i18n="rb.pause">Pausar</button><button type="button" class="rb-btn" id="rb-replay" data-i18n="rb.replay">Reiniciar</button></div>
+</section>
 
 <!-- ================= TRABAJOS ================= -->
 <section id="trabajos" class="works" aria-labelledby="work-title">
@@ -447,6 +470,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
     <span class="m-hint" data-i18n="work.tap">Toca para ver la galería</span>
   </div>
 </section>
+<dialog class="room" id="room" aria-label="Colección de trabajos">
+  <div class="room-scroll" id="room-scroll"><div class="room-track" id="room-track"><div class="room-stage" id="room-stage">
+    <span class="room-hint" id="room-hint" data-i18n="room.hint">Desliza para abrir la colección</span>
+  </div></div></div>
+  <button class="v-btn room-close" id="room-close" aria-label="Cerrar">×</button>
+</dialog>
 <dialog class="viewer" id="viewer" aria-label="Galería de trabajos">
   <div class="v-stage" id="v-stage"><img id="v-img" alt=""></div>
   <div class="v-bar"><span class="v-cap" id="v-cap"></span><span id="v-count"></span></div>
@@ -690,7 +719,7 @@ const I18N = {
     "c2.k":"03 · Up close","c2.t":"Every part matters.","c2.p":"Just like the machine, nothing in your tattoo is there by accident: shading, contrast and lines made to last a lifetime.",
     "c3.k":"04 · Your skin","c3.t":"Art that stays with you.","c3.p":"Appointments only. Tell us your idea on WhatsApp or Instagram and we'll draw it together.","c3.wa":"Book on WhatsApp","c3.ig":"Instagram",
     "hint":"Scroll",
-    "work.k":"Work","work.t":"Skin that speaks for us.","work.p":"A recent selection of what comes out of the studio: black & grey realism, portraits and full-colour anime.","work.note":"Photos from our Instagram. Tap to enlarge.","mf.text":"Come in with an idea, leave with a piece. Realism that breathes, colour that never fades and lines that stay. Handmade in Valencia.","work.more":"See more on Instagram","work.open":"View<br>gallery","work.tap":"Tap to open the gallery",
+    "work.k":"Work","work.t":"Skin that speaks for us.","work.p":"A recent selection of what comes out of the studio: black & grey realism, portraits and full-colour anime.","work.note":"Photos from our Instagram. Tap to enlarge.","mf.text":"Come in with an idea, leave with a piece. Realism that breathes, colour that never fades and lines that stay. Handmade in Valencia.","work.more":"See more on Instagram","rb.a":"Appointments only ✦ WhatsApp 637 24 02 05 ✦ Open every day 4 pm – 10 pm ✦","rb.b":"Carrer de Pere Aleixandre, 39 · Valencia · 4.8 ★ on Google · Realism · Colour · Fine line ·","rb.pause":"Pause","rb.play":"Play","rb.replay":"Restart","room.hint":"Scroll to open the collection","work.open":"View<br>gallery","work.tap":"Tap to open the gallery",
     "cap1":"Realistic portrait","cap2":"Realism","cap3":"Animal realism","cap4":"Colour anime","cap5":"Anime","cap6":"Anime",
     "sty.k":"Styles","sty.t":"What we do.",
     "s1.t":"Realism","s1.p":"Portraits, pets and scenes with soft shading and strong contrast. Our speciality.",
@@ -724,7 +753,7 @@ const I18N = {
     "c2.k":"03 · Al detall","c2.t":"Cada peça compta.","c2.p":"Com en la màquina, en el teu tatuatge no sobra res: ombres, contrast i línies pensades per a durar tota la vida.",
     "c3.k":"04 · La teua pell","c3.t":"Art que es queda amb tu.","c3.p":"Treballem només amb cita prèvia. Conta'ns la teua idea per WhatsApp o Instagram i la dibuixem junts.","c3.wa":"Demanar cita per WhatsApp","c3.ig":"Instagram",
     "hint":"Llisca",
-    "work.k":"Treballs","work.t":"Pell que parla per nosaltres.","work.p":"Una mostra recent del que ix de l'estudi: realisme en blanc i negre, retrats i anime a tot color.","work.note":"Fotos del nostre Instagram. Prem per a ampliar.","mf.text":"Si vens amb una idea, te'n vas amb una peça. Realisme que respira, color que no s'apaga i línies que es queden. Fet a mà a València.","work.more":"Veure'n més a Instagram","work.open":"Veure<br>galeria","work.tap":"Toca per a veure la galeria",
+    "work.k":"Treballs","work.t":"Pell que parla per nosaltres.","work.p":"Una mostra recent del que ix de l'estudi: realisme en blanc i negre, retrats i anime a tot color.","work.note":"Fotos del nostre Instagram. Prem per a ampliar.","mf.text":"Si vens amb una idea, te'n vas amb una peça. Realisme que respira, color que no s'apaga i línies que es queden. Fet a mà a València.","work.more":"Veure'n més a Instagram","rb.a":"Només amb cita prèvia ✦ WhatsApp 637 24 02 05 ✦ Tots els dies de 16:00 a 22:00 ✦","rb.b":"Carrer de Pere Aleixandre, 39 · València · 4,8 ★ a Google · Realisme · Color · Fine line ·","rb.pause":"Pausa","rb.play":"Continua","rb.replay":"Reinicia","room.hint":"Llisca per a obrir la col·lecció","work.open":"Veure<br>galeria","work.tap":"Toca per a veure la galeria",
     "cap1":"Retrat realista","cap2":"Realisme","cap3":"Realisme animal","cap4":"Anime a color","cap5":"Anime","cap6":"Anime",
     "sty.k":"Estils","sty.t":"El que fem.",
     "s1.t":"Realisme","s1.p":"Retrats, mascotes i escenes amb ombres suaus i molt de contrast. La nostra especialitat.",
@@ -751,7 +780,7 @@ const I18N = {
     "wa.default":"Hola La Xata! Voldria demanar cita per a un tatuatge.","wa.gift":"Hola La Xata! Voldria un val regal.","wa.nails":"Hola La Xata! Voldria reservar ungles de disseny."
   },
   es: {
-    "cap1":"Retrato realista","cap2":"Realismo","cap3":"Realismo animal","cap4":"Anime a color","cap5":"Anime","cap6":"Anime",
+    "cap1":"Retrato realista","cap2":"Realismo","rb.play":"Reanudar","cap3":"Realismo animal","cap4":"Anime a color","cap5":"Anime","cap6":"Anime",
     "st.open":"Abierto ahora · hasta las 22:00","st.before":"Cerrado · abre hoy a las 16:00","st.after":"Cerrado · abre mañana a las 16:00",
     "demo.by":"por",
     "wa.default":"¡Hola La Xata! Quería pedir cita para un tatuaje.","wa.gift":"¡Hola La Xata! Quería un cupón regalo.","wa.nails":"¡Hola La Xata! Quería reservar uñas de diseño."
@@ -837,13 +866,39 @@ const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(
       [...word].forEach(ch=>{ const c=document.createElement('span'); c.className='c'; c.textContent=ch; w.append(c); });
       el.append(w); if(wi<arr.length-1) el.append(' ');
     });
-    chars=[...el.querySelectorAll('.c')]; lit=-1; update();
+    chars=[...el.querySelectorAll('.c')]; orig=chars.map(c=>c.textContent); lit=-1; update();
   };
+  // Letter scramble: the true prefix is revealed while the next (up to 13) letters flicker with lowercase noise.
+  // Noise index for absolute position i: (step*17 + (i-resolved)*7 + 3) mod 26. Spaces and punctuation are never replaced.
+  const NOISE='abcdefghijklmnopqrstuvwxyz', TICK=40, WINDOW=13, isLetter=/\p{L}/u;
+  let orig=[], scrollStep=0, lastMove=0, replayT0=-1, raf=0, shown=new Set();
+  const paint=(resolved,step,limit)=>{
+    shown.forEach(i=>{ if(i<resolved||i>=resolved+WINDOW||i>=limit){ chars[i].textContent=orig[i]; shown.delete(i); } });
+    if(reducedM) return;
+    const n=Math.min(WINDOW,limit-resolved);
+    for(let k=0;k<n;k++){ const i=resolved+k; if(!isLetter.test(orig[i])) continue; chars[i].textContent=NOISE[(step*17+k*7+3)%26]; shown.add(i); }
+  };
+  const restore=()=>{ shown.forEach(i=>chars[i].textContent=orig[i]); shown.clear(); };
+  const loop=now=>{
+    raf=0;
+    if(replayT0>=0){ // replay over the lit part of the text
+      const step=Math.floor((now-replayT0)/TICK), resolved=Math.min(lit,step);
+      if(step>lit+WINDOW){ replayT0=-1; restore(); return; }
+      paint(resolved,step,lit); raf=requestAnimationFrame(loop); return;
+    }
+    if(now-lastMove<520){ paint(lit,Math.floor(now/TICK),chars.length); raf=requestAnimationFrame(loop); } else restore();
+  };
+  const kick=()=>{ if(!reducedM&&!raf) raf=requestAnimationFrame(loop); };
+  const replay=()=>{ if(reducedM) return; replayT0=performance.now(); kick(); };
+  const stop=()=>{ replayT0=-1; restore(); };
+  el.tabIndex=0; el.setAttribute('role','button');
+  el.addEventListener('pointerenter',replay); el.addEventListener('focus',replay); el.addEventListener('click',replay);
+  el.addEventListener('pointerleave',stop); el.addEventListener('blur',stop);
   const update=()=>{
     const r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight;
     const p=reducedM?1:Math.min(1,Math.max(0,(-r.top+innerHeight*.35)/(total+innerHeight*.2)));
     const n=Math.round(p*chars.length);
-    if(n!==lit){ chars.forEach((c,i)=>{ c.classList.toggle('on',i<n); c.classList.toggle('hot',i<n&&i>=n-6); }); lit=n; }
+    if(n!==lit){ chars.forEach((c,i)=>{ c.classList.toggle('on',i<n); c.classList.toggle('hot',i<n&&i>=n-6); }); lit=n; lastMove=performance.now(); if(replayT0<0) kick(); }
     const a=Math.min(1,p/.78), b=Math.min(1,Math.max(0,(p-.78)/.22));
     if(!reducedM){ paths[0].style.strokeDashoffset=lens[0]*(1-a); paths[1].style.strokeDashoffset=lens[1]*(1-b); }
   };
@@ -905,6 +960,101 @@ const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(
   const stage=document.getElementById('v-stage'); let sx=null;
   stage.addEventListener('pointerdown',e=>{ sx=e.clientX; });
   stage.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>50) show(idx+(dx<0?1:-1)); else if(e.target===stage) v.close(); });
+  window.__openViewer=open;
+})();
+
+// Room collection: 14 photos (the six works, repeated) fly from a tight centred matrix to a wide two-row arrangement.
+(()=>{
+  const room=document.getElementById('room'), sc=document.getElementById('room-scroll'), track=document.getElementById('room-track'), stage=document.getElementById('room-stage'), hint=document.getElementById('room-hint');
+  const mosaic=document.getElementById('mosaic'); if(!room||!mosaic) return;
+  const reducedM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SRC=[...new Set([...document.querySelectorAll('#m-rot .m-tile')].map(b=>+b.dataset.i))].sort((a,b)=>a-b);
+  const imgsSrc=[...document.querySelectorAll('#m-rot .m-tile img')];
+  const srcOf=k=>imgsSrc[[...document.querySelectorAll('#m-rot .m-tile')].findIndex(b=>+b.dataset.i===k)].src;
+  const N=14, COLS=7, TAU=76, STAGGER=.04, SPAN=1+STAGGER*(N-1);
+  const tiles=[];
+  for(let i=0;i<N;i++){
+    const k=SRC[(i*5)%SRC.length];
+    const b=document.createElement('button'); b.type='button'; b.className='rt'; b.dataset.i=k; b.tabIndex=-1;
+    b.setAttribute('aria-label',document.querySelector(`#m-rot .m-tile[data-i="${k}"]`).getAttribute('aria-label'));
+    const inn=document.createElement('span'); inn.className='rt-in'; const im=new Image(); im.alt=''; im.decoding='async'; im.src=srcOf(k); inn.append(im); b.append(inn);
+    b.addEventListener('click',()=>window.__openViewer(k));
+    stage.append(b); tiles.push({b,im,a:null,z:null});
+  }
+  const FT=[1,.74,.92,.66,.98,.8,.88], FB=[.82,.96,.7,1,.76,.9,.68]; // final heights relative to the row's max: varied, architectural
+  const measure=()=>{
+    const W=stage.clientWidth, H=stage.clientHeight;
+    const w0=Math.min(W*.085,118), h0=w0*1.25, g0=6, x00=(W-(COLS*w0+(COLS-1)*g0))/2, y00=H/2-(2*h0+g0)/2;
+    const mx=W*.04, g1=Math.max(8,W*.016), w1=(W-2*mx-(COLS-1)*g1)/COLS, rowMax=H*.4;
+    tiles.forEach((t,i)=>{
+      const r=i<COLS?0:1, c=i%COLS;
+      t.a={x:x00+c*(w0+g0), y:y00+r*(h0+g0), w:w0, h:h0};
+      const h=rowMax*(r?FB[c]:FT[c]);
+      t.z={x:mx+c*(w1+g1), y:r? H*.93-h : H*.07, w:w1, h};
+      Object.assign(t.b.style,{left:t.z.x+'px',top:t.z.y+'px',width:t.z.w+'px',height:t.z.h+'px'});
+    });
+    maxScroll=Math.max(1,track.offsetHeight-stage.offsetHeight);
+  };
+  let maxScroll=1, p=0, ps=0, last=0, raf=0, prog=0;
+  const smooth=x=>x*x*(3-2*x), clamp=x=>Math.max(0,Math.min(1,x));
+  const draw=()=>{
+    const T=ps*SPAN;
+    tiles.forEach((t,i)=>{
+      const e=reducedM?1:smooth(clamp(T-STAGGER*(N-1-i))); // end-first stagger
+      const x=t.a.x+(t.z.x-t.a.x)*e, y=t.a.y+(t.z.y-t.a.y)*e, w=t.a.w+(t.z.w-t.a.w)*e, h=t.a.h+(t.z.h-t.a.h)*e;
+      const sx=w/t.z.w, sy=h/t.z.h, k=Math.max(sx,sy);
+      t.b.style.transform=`translate(${(x-t.z.x).toFixed(2)}px,${(y-t.z.y).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+      t.im.style.transform=`scale(${(k/sx).toFixed(4)},${(k/sy).toFixed(4)})`; // keep the photo undistorted while the frame changes shape
+    });
+    hint.style.opacity=ps>.08?0:1;
+  };
+  const loop=now=>{
+    raf=0; if(!room.open||document.hidden) return;
+    const dt=Math.min(64,now-(last||now)); last=now;
+    ps=reducedM?p:ps+(p-ps)*(1-Math.exp(-dt/TAU));
+    if(Math.abs(p-ps)<.0005) ps=p;
+    draw();
+    const settled=ps===p; stage.classList.toggle('settled',settled); tiles.forEach(t=>t.b.tabIndex=settled?0:-1);
+    if(!settled) raf=requestAnimationFrame(loop);
+  };
+  const kick=()=>{ if(!raf){ last=0; raf=requestAnimationFrame(loop); } };
+  sc.addEventListener('scroll',()=>{ p=clamp(sc.scrollTop/maxScroll); kick(); },{passive:true});
+  const ro=new ResizeObserver(()=>{ if(room.open){ measure(); p=clamp(sc.scrollTop/maxScroll); draw(); kick(); } }); ro.observe(stage);
+  const openRoom=async()=>{
+    room.showModal(); sc.scrollTop=0; p=ps=0;
+    await Promise.all(tiles.map(t=>t.im.decode().catch(()=>{})));
+    measure(); draw(); kick();
+  };
+  mosaic.addEventListener('click',e=>{ e.stopImmediatePropagation(); openRoom(); },true);
+  mosaic.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopImmediatePropagation(); openRoom(); } },true);
+  document.getElementById('room-close').onclick=()=>room.close();
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&room.open) kick(); });
+})();
+
+// Crossing ribbons: linear 28 s loop, two identical halves per track, travel measured after fonts load
+(()=>{
+  const sec=document.getElementById('ribbons'); if(!sec) return;
+  const reducedM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tracks=[...sec.querySelectorAll('.rb-track')], toggle=document.getElementById('rb-toggle'), replayBtn=document.getElementById('rb-replay');
+  const PERIOD=28;
+  let travel=[0,0], elapsed=0, last=0, playing=!reducedM, visible=false, raf=0;
+  const fill=()=>{ tracks.forEach(tr=>{ const txt=t(tr.dataset.key); tr.textContent=''; for(let k=0;k<4;k++){ const sp=document.createElement('span'); sp.textContent=txt; tr.append(sp); } }); measure(); };
+  const measure=()=>{ travel=tracks.map(tr=>tr.scrollWidth/2); apply(); };
+  const apply=()=>{
+    const ph=reducedM?.25:(elapsed/PERIOD)%1;
+    tracks[0].style.transform=`translate3d(${(-ph*travel[0]).toFixed(2)}px,0,0)`;
+    tracks[1].style.transform=`translate3d(${(-travel[1]+ph*travel[1]).toFixed(2)}px,0,0)`;
+  };
+  const loop=now=>{ raf=0; if(!playing||!visible||document.hidden) return; elapsed+=Math.min(.1,(now-(last||now))/1000); last=now; apply(); raf=requestAnimationFrame(loop); };
+  const kick=()=>{ if(!raf&&playing&&visible&&!document.hidden){ last=0; raf=requestAnimationFrame(loop); } };
+  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; kick(); }).observe(sec);
+  new ResizeObserver(measure).observe(sec);
+  document.addEventListener('visibilitychange',kick);
+  const label=()=>{ toggle.textContent=t(playing?'rb.pause':'rb.play'); toggle.setAttribute('aria-pressed',String(!playing)); };
+  toggle.onclick=()=>{ playing=!playing; label(); kick(); };
+  replayBtn.onclick=()=>{ elapsed=0; apply(); kick(); };
+  window.addEventListener('langchange',()=>{ fill(); label(); });
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ fill(); label(); kick(); });
 })();
 </script>
 
