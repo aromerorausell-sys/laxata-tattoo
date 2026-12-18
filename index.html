@@ -173,11 +173,7 @@ header .btn{padding:9px 16px;font-size:14px}
 .rb-b{top:56%;transform:rotate(4deg);background:var(--ink-2);color:var(--paper);border-block:1px solid var(--gold);z-index:1}
 .rb-track{display:inline-flex;will-change:transform}
 .rb-track span{padding-right:.7em}
-.rb-ctrl{position:absolute;right:clamp(16px,4vw,48px);bottom:10px;z-index:3;display:flex;gap:8px}
-.rb-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(12,11,10,.75);color:var(--paper);font:600 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
-.rb-btn:hover{border-color:var(--gold)}
-.rb-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.rb-ctrl{display:none}}
+
 /* gallery: diagonal mosaic */
 .works-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:clamp(30px,4vw,48px)}
 .works-head .sec-head{margin:0}
@@ -466,7 +462,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold-2)}
   <p class="sr-only" id="rb-label"><span data-i18n="rb.a">Solo con cita previa ✦ WhatsApp 637 24 02 05 ✦ Todos los días de 16:00 a 22:00 ✦</span> <span data-i18n="rb.b">Carrer de Pere Aleixandre, 39 · València · 4,8 ★ en Google · Realismo · Color · Fine line ·</span></p>
   <div class="rb rb-a"><div class="rb-track" data-key="rb.a" aria-hidden="true"></div></div>
   <div class="rb rb-b"><div class="rb-track" data-key="rb.b" aria-hidden="true"></div></div>
-  <div class="rb-ctrl"><button type="button" class="rb-btn" id="rb-toggle" aria-pressed="false" data-i18n="rb.pause">Pausar</button><button type="button" class="rb-btn" id="rb-replay" data-i18n="rb.replay">Reiniciar</button></div>
 </section>
 
 <!-- ================= TRABAJOS ================= -->
@@ -1033,7 +1028,7 @@ const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(
 (()=>{
   const sec=document.getElementById('ribbons'); if(!sec) return;
   const reducedM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tracks=[...sec.querySelectorAll('.rb-track')], toggle=document.getElementById('rb-toggle'), replayBtn=document.getElementById('rb-replay');
+  const tracks=[...sec.querySelectorAll('.rb-track')];
   const PERIOD=28;
   let travel=[0,0], elapsed=0, last=0, playing=!reducedM, visible=false, raf=0;
   const fill=()=>{ tracks.forEach(tr=>{ const txt=t(tr.dataset.key); tr.textContent=''; for(let k=0;k<4;k++){ const sp=document.createElement('span'); sp.textContent=txt; tr.append(sp); } }); measure(); };
@@ -1048,11 +1043,8 @@ const io2=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?vis.add(
   new IntersectionObserver(es=>{ visible=es[0].isIntersecting; kick(); }).observe(sec);
   new ResizeObserver(measure).observe(sec);
   document.addEventListener('visibilitychange',kick);
-  const label=()=>{ toggle.textContent=t(playing?'rb.pause':'rb.play'); toggle.setAttribute('aria-pressed',String(!playing)); };
-  toggle.onclick=()=>{ playing=!playing; label(); kick(); };
-  replayBtn.onclick=()=>{ elapsed=0; apply(); kick(); };
-  window.addEventListener('langchange',()=>{ fill(); label(); });
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ fill(); label(); kick(); });
+  window.addEventListener('langchange',fill);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ fill(); kick(); });
 })();
 </script>
 
